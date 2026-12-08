@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#101318">
+<meta name="theme-color" content="#071d17">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>REDLINE — Mile Marker Run</title>
+<title>REDLINE — Oman Road Run</title>
 <style>
 :root{--bg:#101318;--panel:#191f27;--panel2:#222a34;--red:#ff4e42;--orange:#ff9d43;--text:#f5f7fa;--muted:#a7b0bd;--green:#52d6a1;--line:rgba(255,255,255,.1)}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% -10%,#303946 0,#161b22 42%,#0d1014 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}body{padding:20px;display:flex;justify-content:center;align-items:flex-start}.app{width:min(1120px,100%)}button,input{font:inherit}button{cursor:pointer}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 14px}.brand{display:flex;align-items:center;gap:10px;font-weight:1000;letter-spacing:.18em;font-size:15px}.brand-mark{width:33px;height:33px;border-radius:10px;background:linear-gradient(145deg,var(--red),#b62531);display:grid;place-items:center;box-shadow:0 6px 18px #ff4e4235}.brand-mark svg{width:21px}.top-tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#c5ccd5;border:1px solid var(--line);padding:7px 10px;border-radius:999px}.screen{border:1px solid #ffffff17;border-radius:22px;background:linear-gradient(145deg,#202833,#14191f 70%);box-shadow:0 22px 70px #0007;overflow:hidden}.start-screen{padding:clamp(22px,5vw,52px);position:relative;min-height:500px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}.start-copy{position:relative;z-index:1}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.24em;color:var(--orange);text-transform:uppercase}.hero-title{font-size:clamp(54px,9vw,102px);line-height:.88;letter-spacing:-.075em;font-weight:1000;margin:16px 0 17px}.hero-title span{color:var(--red);text-shadow:0 8px 35px #ff4e4230}.hero-sub{font-size:clamp(15px,2vw,19px);line-height:1.6;color:#c1cad4;max-width:490px;margin:0 0 22px}.stats{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 25px}.stat-chip{font-size:12px;color:#d5dbe2;background:#ffffff0a;border:1px solid var(--line);padding:8px 11px;border-radius:10px}.stat-chip strong{color:white}.name-label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:800;margin-bottom:7px}.name-input{width:min(330px,100%);border:1px solid #ffffff20;background:#0f141a;color:white;border-radius:11px;padding:13px 14px;outline:none}.name-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff9d4320}.primary{border:0;border-radius:12px;padding:14px 22px;color:#fff;background:linear-gradient(100deg,#ff493f,#ff8246);font-weight:1000;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 8px 22px #ff4e4230;transition:transform .15s,filter .15s}.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary:active{transform:translateY(1px)}.start-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:15px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.car-art{min-height:310px;position:relative;display:flex;align-items:center;justify-content:center}.car-art:before{content:"";position:absolute;inset:12% 0 10%;border-radius:50%;background:radial-gradient(ellipse,#ff69401c,transparent 65%)}.car-art svg{width:100%;max-width:460px;overflow:visible;filter:drop-shadow(0 24px 23px #0008);position:relative;animation:float 3.4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px)}}.road-line{position:absolute;left:2%;right:2%;bottom:24px;height:3px;background:repeating-linear-gradient(90deg,#ffffff70 0 35px,transparent 35px 60px);opacity:.55}.chapter-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:16px}.chapter-pill{border:1px solid var(--line);background:#ffffff08;border-radius:9px;padding:9px 5px;text-align:center;color:#d9e0e8;font-size:10px;font-weight:800;min-width:0}.chapter-pill b{display:block;color:var(--orange);font-size:12px;margin-bottom:3px}.game-screen{display:none;padding:14px}.hud{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:8px;margin-bottom:10px}.hud-item{background:#0f141a;border:1px solid var(--line);border-radius:11px;padding:10px 12px;min-width:0}.hud-label{font-size:9px;color:#98a4b2;letter-spacing:.14em;text-transform:uppercase;font-weight:900}.hud-value{font-size:19px;font-weight:1000;margin-top:3px;white-space:nowrap}.hud-value small{font-size:11px;color:var(--muted)}.pause-btn,.quit-game-btn{border:1px solid var(--line);background:#ffffff0b;color:#fff;border-radius:11px;padding:0 14px;font-size:12px;font-weight:900;letter-spacing:.08em;white-space:nowrap}.quit-game-btn{border-color:#ff625a66;background:#d832321f;color:#ffd9d6}.quit-game-btn:hover{background:#d8323240}.canvas-wrap{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:15px;border:1px solid #ffffff16;background:#27323c;touch-action:pan-y}.canvas-wrap canvas{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/7;margin:0 auto;touch-action:pan-y}.under-canvas{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px 2px;flex-wrap:wrap}.progress{flex:1;min-width:180px}.progress-head{display:flex;justify-content:space-between;font-size:10px;color:#b9c3ce;text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:6px}.progress-track{height:7px;border-radius:99px;background:#ffffff14;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--orange));border-radius:99px;transition:width .1s}.jump-btn{border:0;border-radius:12px;background:linear-gradient(145deg,#ff5c43,#d82d3c);color:white;min-width:130px;padding:14px 18px;font-weight:1000;letter-spacing:.13em;box-shadow:0 6px 18px #ff4e4230;touch-action:manipulation}.controls-note{font-size:11px;color:#9ca8b5}.overlay{display:none;position:fixed;inset:0;z-index:10;background:#05070bd9;backdrop-filter:blur(8px);padding:16px;align-items:center;justify-content:center;overflow-y:auto}.dialog{width:min(680px,100%);max-height:min(92vh,900px);overflow-y:auto;background:linear-gradient(150deg,#242d38,#151a21);border:1px solid #ffffff24;border-radius:20px;padding:clamp(19px,4vw,30px);box-shadow:0 30px 100px #0009}.dialog-kicker{color:var(--orange);font-size:10px;letter-spacing:.17em;text-transform:uppercase;font-weight:1000}.dialog h2{font-size:clamp(23px,4vw,33px);line-height:1.12;margin:9px 0 14px}.scenario{font-size:13px;line-height:1.6;color:#c3cbd5;background:#ffffff08;border-left:3px solid var(--orange);padding:12px 14px;border-radius:0 9px 9px 0;margin:13px 0}.question-text{font-size:17px;line-height:1.45;font-weight:800;margin:15px 0}.options{display:grid;gap:8px;margin:15px 0}.option{width:100%;text-align:left;border-radius:10px;padding:12px 14px;background:#ffffff08;color:#edf1f5;border:1px solid #ffffff17;font-size:13px;line-height:1.4;transition:.12s}.option:hover{background:#ffffff12;border-color:#ffffff40}.option.selected{border-color:var(--orange);background:#ff9d431b;box-shadow:0 0 0 2px #ff9d4320}.option.correct{border-color:var(--green);background:#52d6a11a}.option.incorrect{border-color:var(--red);background:#ff4e4218}.feedback{display:none;border-radius:11px;padding:13px 14px;line-height:1.55;font-size:13px;margin:14px 0;background:#ffffff0a;color:#d5dce4}.feedback.good{display:block;border:1px solid #52d6a150}.feedback.bad{display:block;border:1px solid #ff4e4260}.dialog-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}.dialog-actions .primary{min-width:150px}.secondary{border:1px solid #ffffff24;background:#ffffff0b;color:#fff;border-radius:11px;padding:12px 15px;font-weight:800}.small-muted{color:#aab4c0;font-size:11px}.modal-center{text-align:center;padding:22px 6px}.modal-center .big-symbol{font-size:54px}.modal-center p{color:#bfc8d2;line-height:1.6}.error{display:none;background:#421e22;border:1px solid #ff5757;color:#ffd9d9;padding:12px;border-radius:10px;margin-top:12px;font-size:12px}.mobile-help{display:none}
@@ -164,6 +164,98 @@ body.phone-landscape #portraitNotice{position:fixed;inset:0;z-index:1000;display
   .pause-btn{grid-column:4}
   .quit-game-btn{grid-column:5}
 }
+
+
+/* OMAN ROAD RUN — complete Omani-inspired visual theme */
+:root{
+  --bg:#071d17;
+  --panel:#102a22;
+  --panel2:#18392e;
+  --red:#d71920;
+  --orange:#d5ad68;
+  --text:#fffaf0;
+  --muted:#c2c7b8;
+  --green:#159354;
+  --line:rgba(238,224,195,.18);
+  --oman-red:#d71920;
+  --oman-green:#00843d;
+  --oman-ivory:#fffdf5;
+  --oman-sand:#d5ad68;
+}
+html,body{
+  background:
+    radial-gradient(ellipse at 82% 0%,rgba(213,173,104,.17),transparent 32%),
+    radial-gradient(ellipse at 8% 34%,rgba(0,132,61,.22),transparent 38%),
+    linear-gradient(145deg,#061a14 0%,#0d2b21 48%,#211b15 100%) !important;
+  color:var(--text);
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.12;
+  background-image:repeating-linear-gradient(45deg,transparent 0 22px,rgba(245,231,201,.16) 22px 23px,transparent 23px 45px),repeating-linear-gradient(-45deg,transparent 0 22px,rgba(245,231,201,.10) 22px 23px,transparent 23px 45px);
+  mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+.app{position:relative;z-index:1}
+.topline{position:relative}
+.brand{color:#fffaf0}
+.brand-mark{background:linear-gradient(180deg,#fffdf5 0 33.33%,#d71920 33.33% 66.66%,#00843d 66.66% 100%);border:1px solid #fff4dc;box-shadow:0 6px 20px #00843d45}
+.brand-mark svg path,.brand-mark svg circle{stroke:#17352b}
+.top-tag{color:#f1dfbf;border-color:#d5ad6850;background:#d5ad6812}
+.screen{border-color:#d5ad6845;background-color:#10291f;background-image:radial-gradient(circle at 100% 0%,#d5ad681c,transparent 34%),linear-gradient(145deg,#17372b,#0b211a 72%);box-shadow:0 22px 70px #0009,0 0 0 1px #00843d16 inset}
+.start-screen{background-image:radial-gradient(circle at 88% 16%,#d5ad6826,transparent 27%),radial-gradient(circle at 12% 90%,#00843d20,transparent 35%),linear-gradient(145deg,#183a2d,#0b211a 72%)}
+.eyebrow{color:var(--oman-sand)}
+.hero-title{color:#fffdf5;text-shadow:0 8px 30px #0005}
+.hero-title span{color:var(--oman-red);text-shadow:0 8px 32px #d7192040}
+.hero-sub{color:#d7ddcf}
+.stat-chip{background:#fffdf50b;border-color:#d5ad6838;color:#e7e6d9}
+.stat-chip strong{color:#fffdf5}
+.name-label{color:#d7c7a7}
+.name-input{background:#061a14;border-color:#d5ad6850;color:#fffdf5}
+.name-input:focus{border-color:#d5ad68;box-shadow:0 0 0 3px #d5ad6826}
+.primary{background:linear-gradient(105deg,#b9141e,#e12a2c 56%,#00843d 180%);color:#fffdf5;border:1px solid #f4d9b2;box-shadow:0 8px 24px #d7192038}
+.secondary,.utility-btn{background:#fffdf50b;border-color:#d5ad6850;color:#fff5e2}
+.secondary:hover,.utility-btn:hover{background:#00843d28;border-color:#00843d}
+.hint,.small-muted,.controls-note{color:#c8cebf}
+.car-art:before{background:radial-gradient(ellipse,#d5ad6830,transparent 68%)}
+.road-line{background:repeating-linear-gradient(90deg,#fffdf5 0 35px,transparent 35px 60px);opacity:.42}
+.chapter-pill{background:#fffdf508;border-color:#d5ad6840;color:#e8e2d2}
+.chapter-pill b{color:#d5ad68}
+.game-screen{background:linear-gradient(145deg,#17372b,#0a2119 76%)}
+.hud-item{background:#071d17;border-color:#d5ad6835}
+.hud-label{color:#c3c7b7}
+.hud-value{color:#fffdf5}
+.pause-btn,.quit-game-btn{background:#fffdf50d;border-color:#d5ad6850;color:#fffdf5}
+.quit-game-btn{border-color:#d719207c;background:#d7192024;color:#ffe1d8}
+.canvas-wrap{background:#c89a70;border-color:#d5ad6870}
+.progress-track{background:#fffdf51a}
+.progress-fill{background:linear-gradient(90deg,#d71920 0 48%,#fffdf5 48% 58%,#00843d 58% 100%)}
+.jump-btn{background:linear-gradient(110deg,#d71920 0 55%,#00843d 145%);border:1px solid #f5dfbd;color:#fffdf5;box-shadow:0 6px 18px #d7192038}
+.overlay{background:#04140fe8}
+.dialog{background:linear-gradient(150deg,#1a3a2e,#0a2119 80%);border-color:#d5ad6850}
+.dialog-kicker{color:#d5ad68}
+.scenario{background:#fffdf509;border-left-color:#d5ad68;color:#e0e4d8}
+.option{background:#fffdf509;border-color:#d5ad6830;color:#fffaf0}
+.option:hover{background:#00843d26;border-color:#00843d}
+.option.selected{border-color:#d5ad68;background:#d5ad681f;box-shadow:0 0 0 2px #d5ad6820}
+.option.correct{border-color:#159354;background:#00843d25}
+.option.incorrect{border-color:#d71920;background:#d7192025}
+.feedback{background:#fffdf509;color:#e5e8dc}
+.feedback.good{border-color:#15935480}
+.feedback.bad{border-color:#d7192080}
+.leaderboard-row{background:#fffdf509;border-color:#d5ad6835}
+.leaderboard-rank{color:#d5ad68}
+.leaderboard-delete-btn{border-color:#d719207c;background:#d7192024;color:#ffe1d8}
+.host-data-note{border-color:#d5ad6865;background:#d5ad6814;color:#f2e2c4}
+.qr-card{background:#fffdf5;border-color:#d5ad68;box-shadow:0 9px 25px #0003}
+.qr-code{border:1px solid #ded1b5}
+.qr-copy,.qr-copy strong{color:#17352b}
+#portraitNotice{background:linear-gradient(145deg,#071d17,#153b2d)!important}
+#portraitNotice .portrait-card{background:linear-gradient(145deg,#1a3a2e,#0a2119);border-color:#d5ad6860}
+#portraitNotice .portrait-icon{color:#d5ad68}
+.host-active{border-color:#d5ad6880!important;color:#f2d9a9!important;background:#d5ad6820!important}
+.error{background:#45191c;border-color:#d71920;color:#ffe2dc}
+.danger{border-color:#d719207c;background:#d7192024;color:#ffe1d8}
+@media(prefers-reduced-motion:reduce){.car-art svg{animation:none}}
+
 </style>
 </head>
 <body>
@@ -173,14 +265,14 @@ body.phone-landscape #portraitNotice{position:fixed;inset:0;z-index:1000;display
 <div class="app" id="appShell">
   <div class="topline">
     <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 15h3l2-7h8l3 7h2M5 15h14M8 8l2-4h5l2 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="17" r="2" fill="white"/><circle cx="17" cy="17" r="2" fill="white"/></svg></span> REDLINE</div>
-    <div class="top-actions"><div class="top-tag">Mile Marker Run · 2D Edition</div></div>
+    <div class="top-actions"><div class="top-tag">Sultanate of Oman · Road Edition</div></div>
   </div>
 
   <section class="screen start-screen" id="startScreen">
     <div class="start-copy">
-      <div class="eyebrow">Drive fast. Think faster.</div>
-      <h1 class="hero-title">MILE<br><span>MARKER</span></h1>
-      <p class="hero-sub">A 2D car platformer. Keep moving, jump over roadblocks, and survive the run. Every 100 metres, the road pauses for a Principles of Marketing challenge.</p>
+      <div class="eyebrow">From the Hajar peaks to the coast</div>
+      <h1 class="hero-title">OMAN<br><span>ROAD RUN</span></h1>
+      <p class="hero-sub">Take the scenic route across an Omani-inspired landscape. Dodge roadblocks, jump the rough patches, and answer a Principles of Marketing challenge every 100 metres.</p>
       <label class="name-label" for="playerName">Driver name</label>
       <input class="name-input" id="playerName" maxlength="20" autocomplete="nickname" placeholder="Enter your racer name">
       <div class="start-actions">
@@ -193,17 +285,30 @@ body.phone-landscape #portraitNotice{position:fixed;inset:0;z-index:1000;display
       <div class="qr-card" aria-label="Scan to play REDLINE"><div class="qr-code" id="qrCode" aria-label="QR code for REDLINE game"></div></div>
     </div>
     <div class="car-art" aria-hidden="true">
-      <svg viewBox="0 0 520 300" fill="none">
-        <ellipse cx="270" cy="254" rx="200" ry="20" fill="#090d12" opacity=".45"/>
-        <path d="M55 203 79 164q12-20 38-25l61-13 47-57q15-18 40-18h91q28 0 47 22l45 53 35 11q20 7 25 27l8 37q4 19-15 22H72q-25 0-17-20Z" fill="#e83c3d" stroke="#ff8c68" stroke-width="5"/>
-        <path d="m189 126 45-55q10-12 30-12h89q19 0 32 15l45 52H189Z" fill="#a9e5f3" stroke="#ffe3d3" stroke-width="5"/>
-        <path d="m268 61-3 65m88-65 31 65" stroke="#4d778b" stroke-width="5"/>
-        <path d="M73 177h40m292 0h45" stroke="#ffbf77" stroke-width="9" stroke-linecap="round"/>
-        <path d="M133 145h42m221 0h29" stroke="#7e1e2c" stroke-width="7" stroke-linecap="round"/>
-        <path d="M54 207h419" stroke="#8f1d2c" stroke-width="8"/>
-        <circle cx="151" cy="216" r="43" fill="#10141a" stroke="#394451" stroke-width="8"/><circle cx="151" cy="216" r="21" fill="#9ba6b1"/><circle cx="151" cy="216" r="8" fill="#e5e9ed"/>
-        <circle cx="407" cy="216" r="43" fill="#10141a" stroke="#394451" stroke-width="8"/><circle cx="407" cy="216" r="21" fill="#9ba6b1"/><circle cx="407" cy="216" r="8" fill="#e5e9ed"/>
-        <path d="M230 174h100" stroke="#ffb19a" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      <svg viewBox="0 0 520 300" fill="none" role="img" aria-label="Sports car painted in the colours of Oman's flag">
+        <defs>
+          <clipPath id="omanCarBodyClip"><path d="M55 203 79 164q12-20 38-25l61-13 47-57q15-18 40-18h91q28 0 47 22l45 53 35 11q20 7 25 27l8 37q4 19-15 22H72q-25 0-17-20Z"/></clipPath>
+          <pattern id="omanTricolourStripes" patternUnits="userSpaceOnUse" width="90" height="300" patternTransform="rotate(28)">
+            <rect x="0" y="0" width="30" height="300" fill="#fffdf5"/>
+            <rect x="30" y="0" width="30" height="300" fill="#d71920"/>
+            <rect x="60" y="0" width="30" height="300" fill="#00843d"/>
+          </pattern>
+        </defs>
+        <ellipse cx="270" cy="254" rx="200" ry="20" fill="#03130f" opacity=".52"/>
+        <g clip-path="url(#omanCarBodyClip)">
+          <rect x="35" y="45" width="470" height="205" fill="url(#omanTricolourStripes)"/>
+          <g stroke="#fff8e8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".96">
+            <path d="M60 91l16 17M76 91 60 108M68 86v27M64 88h8"/>
+          </g>
+        </g>
+        <path d="M55 203 79 164q12-20 38-25l61-13 47-57q15-18 40-18h91q28 0 47 22l45 53 35 11q20 7 25 27l8 37q4 19-15 22H72q-25 0-17-20Z" stroke="#f5ead2" stroke-width="5"/>
+        <path d="m189 126 45-55q10-12 30-12h89q19 0 32 15l45 52H189Z" fill="#bde8de" stroke="#f5ead2" stroke-width="5"/>
+        <path d="m268 61-3 65m88-65 31 65" stroke="#426d63" stroke-width="5"/>
+        <path d="M73 177h40m292 0h45" stroke="#fff8e8" stroke-width="9" stroke-linecap="round"/>
+        <path d="M54 207h419" stroke="#d5ad68" stroke-width="5"/>
+        <circle cx="151" cy="216" r="43" fill="#101b17" stroke="#d7bd8a" stroke-width="8"/><circle cx="151" cy="216" r="21" fill="#b8c7bc"/><circle cx="151" cy="216" r="8" fill="#fffdf5"/>
+        <circle cx="407" cy="216" r="43" fill="#101b17" stroke="#d7bd8a" stroke-width="8"/><circle cx="407" cy="216" r="21" fill="#b8c7bc"/><circle cx="407" cy="216" r="8" fill="#fffdf5"/>
+        <path d="M230 174h100" stroke="#f6e8c9" stroke-width="5" stroke-linecap="round" opacity=".9"/>
       </svg>
       <div class="road-line"></div>
     </div>
@@ -219,7 +324,7 @@ body.phone-landscape #portraitNotice{position:fixed;inset:0;z-index:1000;display
       <button class="pause-btn" id="pauseBtn" type="button">Ⅱ PAUSE</button>
       <button class="quit-game-btn" id="gameQuitBtn" type="button" aria-label="Quit run and return to main menu">✕ QUIT</button>
     </div>
-    <div class="canvas-wrap" id="gameViewport"><canvas id="gameCanvas" width="960" height="420" aria-label="2D side-scrolling car platformer"></canvas></div>
+    <div class="canvas-wrap" id="gameViewport"><canvas id="gameCanvas" width="960" height="420" aria-label="Oman-themed 2D side-scrolling car game"></canvas></div>
     <div class="under-canvas">
       <div class="controls-note">SPACE / ↑ / W <b>or</b> tap JUMP <span class="mobile-help"> · avoid the roadblocks</span></div>
       <button class="jump-btn" id="jumpBtn" type="button">↑ &nbsp; JUMP</button>
@@ -729,17 +834,41 @@ body.phone-landscape #portraitNotice{position:fixed;inset:0;z-index:1000;display
   }
   function roundedRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);}
   function drawBackground(){
-    const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#83d5ed');sky.addColorStop(.65,'#d6f0ec');sky.addColorStop(1,'#f2c995');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
-    // soft clouds
-    ctx.fillStyle='#ffffff88';for(let i=0;i<5;i++){let x=((i*235-sceneryOffset*.45)%1100+1100)%1100-60,y=52+(i%3)*34;ctx.beginPath();ctx.arc(x,y,18,0,Math.PI*2);ctx.arc(x+22,y-8,24,0,Math.PI*2);ctx.arc(x+48,y,17,0,Math.PI*2);ctx.fill();}
-    // distant hills
-    ctx.fillStyle='#83b8a9';ctx.beginPath();ctx.moveTo(0,280);for(let x=0;x<=W;x+=80)ctx.lineTo(x,245+Math.sin((x+sceneryOffset*.28)/95)*22);ctx.lineTo(W,GROUND);ctx.lineTo(0,GROUND);ctx.fill();
-    // buildings with parallax
-    for(let i=0;i<11;i++){const base=i*115-sceneryOffset;const x=((base%1265)+1265)%1265-150;const h=64+(i*37%100);ctx.fillStyle=i%2?'#7195a0':'#5f8391';ctx.fillRect(x,GROUND-70-h,75,h+70);ctx.fillStyle='#d9e8d888';for(let wy=GROUND-60-h;wy<GROUND-26;wy+=23)for(let wx=x+12;wx<x+66;wx+=22)ctx.fillRect(wx,wy,9,11);}
-    // road
-    ctx.fillStyle='#303943';ctx.fillRect(0,GROUND,W,H-GROUND);ctx.fillStyle='#59636c';ctx.fillRect(0,GROUND,W,7);ctx.fillStyle='#e5e8e5';ctx.fillRect(0,GROUND+8,W,3);
-    ctx.fillStyle='#f7d57b';for(let x=-roadOffset;x<W;x+=120)ctx.fillRect(x,GROUND+59,65,5);
-    ctx.fillStyle='#242a31';ctx.fillRect(0,H-17,W,17);
+    const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#86c8d0');sky.addColorStop(.52,'#d9d9bd');sky.addColorStop(1,'#efc58c');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+    // Low desert sun and soft coastal haze.
+    const sunGlow=ctx.createRadialGradient(760,86,8,760,86,105);sunGlow.addColorStop(0,'#fff2c7aa');sunGlow.addColorStop(1,'#fff2c700');ctx.fillStyle=sunGlow;ctx.fillRect(640,0,250,210);
+    ctx.fillStyle='#fff0c9';ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(760,86,29,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+    // Thin high clouds.
+    ctx.fillStyle='#fffdf0a0';for(let i=0;i<4;i++){let x=((i*280-sceneryOffset*.22)%1120+1120)%1120-70,y=56+(i%3)*27;ctx.beginPath();ctx.ellipse(x,y,42,7,0,0,Math.PI*2);ctx.ellipse(x+24,y-3,25,6,0,0,Math.PI*2);ctx.fill();}
+    // Layered Hajar mountain ridges in dusty rose and stone.
+    ctx.fillStyle='#b98568';ctx.beginPath();ctx.moveTo(0,282);for(let x=0;x<=W;x+=46){const peak=218+Math.sin((x+sceneryOffset*.12)/83)*27+Math.sin((x+sceneryOffset*.08)/31)*10;ctx.lineTo(x,peak);}ctx.lineTo(W,GROUND);ctx.lineTo(0,GROUND);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#d09a72';ctx.beginPath();ctx.moveTo(0,300);for(let x=0;x<=W;x+=58){const peak=246+Math.sin((x+sceneryOffset*.19)/106)*24+Math.sin((x+sceneryOffset*.1)/39)*8;ctx.lineTo(x,peak);}ctx.lineTo(W,GROUND);ctx.lineTo(0,GROUND);ctx.closePath();ctx.fill();
+    // Rocky ridgeline highlights.
+    ctx.strokeStyle='#f0c89b88';ctx.lineWidth=3;ctx.beginPath();for(let x=15;x<=W;x+=92){const yy=235+Math.sin((x+sceneryOffset*.12)/83)*27;ctx.moveTo(x,yy);ctx.lineTo(x+17,yy-12);ctx.lineTo(x+29,yy-4);}ctx.stroke();
+    // Omani-style fort and low-town silhouettes with small crenellations.
+    for(let i=0;i<10;i++){
+      const base=i*126-sceneryOffset*.72;const x=((base%1320)+1320)%1320-150;const h=62+(i*31%76);const w=64+(i%3)*10;const top=GROUND-68-h;
+      ctx.fillStyle=i%2?'#9d6b4d':'#80563f';ctx.fillRect(x,top,w,h+68);
+      ctx.fillStyle='#b8825d';ctx.fillRect(x-5,top+8,w+10,7);
+      for(let tooth=0;tooth<5;tooth++)ctx.fillRect(x+tooth*(w/5),top-5,w/10,7);
+      ctx.fillStyle='#3d3329';for(let wy=top+22;wy<GROUND-30;wy+=25)for(let wx=x+12;wx<x+w-8;wx+=23){ctx.fillRect(wx,wy,8,12);}
+      ctx.fillStyle='#e1b17c';ctx.fillRect(x+w*.42,GROUND-39,12,39);
+    }
+    // Date palms passing at the roadside.
+    for(let i=0;i<4;i++){
+      const bx=((i*310-sceneryOffset*.95)%1220+1220)%1220-45;const by=GROUND-52-(i%2)*10;
+      ctx.strokeStyle='#75513a';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(bx,by);ctx.quadraticCurveTo(bx-5,by-24,bx+2,by-48);ctx.stroke();
+      ctx.strokeStyle='#356b4b';ctx.lineWidth=5;for(let fr=-2;fr<=2;fr++){ctx.beginPath();ctx.moveTo(bx+2,by-48);ctx.quadraticCurveTo(bx+fr*15,by-65-Math.abs(fr)*2,bx+fr*22,by-52);ctx.stroke();}
+    }
+    // Sandy verge.
+    ctx.fillStyle='#c99b68';ctx.fillRect(0,GROUND-3,W,10);
+    // Asphalt road with Omani flag-colour kerb markers.
+    ctx.fillStyle='#293b35';ctx.fillRect(0,GROUND+7,W,H-GROUND-7);
+    ctx.fillStyle='#e8ddc8';ctx.fillRect(0,GROUND+7,W,4);
+    for(let x=-roadOffset;x<W;x+=82){ctx.fillStyle='#d71920';ctx.fillRect(x,GROUND+11,40,7);ctx.fillStyle='#fffdf5';ctx.fillRect(x+40,GROUND+11,42,7);}
+    ctx.fillStyle='#fff5df';for(let x=-roadOffset;x<W;x+=120)ctx.fillRect(x,GROUND+61,65,5);
+    ctx.fillStyle='#14251f';ctx.fillRect(0,H-17,W,17);
+    ctx.fillStyle='#d5ad68';ctx.fillRect(0,H-18,W,2);
   }
   function drawObstacle(o){
     ctx.save();
@@ -759,15 +888,42 @@ body.phone-landscape #portraitNotice{position:fixed;inset:0;z-index:1000;display
   function drawCar(){
     if(invulnerable>0&&Math.floor(frame/5)%2===0)return;
     const x=player.x,y=player.y;ctx.save();ctx.translate(x+player.w/2,y+player.h/2);ctx.rotate(player.tilt);ctx.translate(-player.w/2,-player.h/2);
-    // shadow
-    ctx.fillStyle='#111a2070';ctx.beginPath();ctx.ellipse(player.w/2,GROUND+11,player.w*.58,7,0,0,Math.PI*2);ctx.fill();
-    // body lower
-    ctx.fillStyle='#d9343c';ctx.beginPath();ctx.moveTo(5,35);ctx.lineTo(14,17);ctx.quadraticCurveTo(17,11,28,9);ctx.lineTo(70,4);ctx.quadraticCurveTo(79,4,85,13);ctx.lineTo(100,27);ctx.lineTo(103,39);ctx.quadraticCurveTo(103,47,94,48);ctx.lineTo(9,48);ctx.quadraticCurveTo(1,47,5,35);ctx.fill();
-    ctx.fillStyle='#ff8062';ctx.beginPath();ctx.moveTo(26,12);ctx.lineTo(40,0);ctx.lineTo(68,0);ctx.quadraticCurveTo(76,0,82,10);ctx.lineTo(87,17);ctx.lineTo(20,17);ctx.closePath();ctx.fill();
-    ctx.fillStyle='#a7e6f2';ctx.beginPath();ctx.moveTo(42,3);ctx.lineTo(66,3);ctx.quadraticCurveTo(72,3,77,13);ctx.lineTo(42,13);ctx.closePath();ctx.fill();
-    ctx.fillStyle='#263947';ctx.fillRect(12,31,17,5);ctx.fillStyle='#ffe7a6';ctx.fillRect(92,28,8,6);ctx.fillStyle='#8e1528';ctx.fillRect(31,39,48,5);
-    // wheels
-    for(const wx of [25,81]){ctx.fillStyle='#11161b';ctx.beginPath();ctx.arc(wx,47,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#9baab4';ctx.beginPath();ctx.arc(wx,47,6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ecf1f3';ctx.beginPath();ctx.arc(wx,47,2,0,Math.PI*2);ctx.fill();}
+    // Soft shadow beneath the Omani-flag roadster.
+    ctx.fillStyle='#071a1470';ctx.beginPath();ctx.ellipse(player.w/2,GROUND+11,player.w*.58,7,0,0,Math.PI*2);ctx.fill();
+    // Flag bands clipped to the car's silhouette: white, red and green.
+    const bodyPath=()=>{ctx.beginPath();ctx.moveTo(5,35);ctx.lineTo(14,17);ctx.quadraticCurveTo(17,11,28,9);ctx.lineTo(70,4);ctx.quadraticCurveTo(79,4,85,13);ctx.lineTo(100,27);ctx.lineTo(103,39);ctx.quadraticCurveTo(103,47,94,48);ctx.lineTo(9,48);ctx.quadraticCurveTo(1,47,5,35);ctx.closePath();};
+    // Repeating white, red and green diagonal racing stripes cover the full body.
+    function fillOmanStripes(clipPath,xStart=-40,xEnd=150,yTop=-15,yBottom=65){
+      ctx.save();clipPath();ctx.clip();
+      const stripeColors=['#fffdf5','#d71920','#00843d'];
+      let stripeIndex=0;
+      for(let sx=xStart;sx<xEnd;sx+=18,stripeIndex++){
+        ctx.fillStyle=stripeColors[stripeIndex%stripeColors.length];
+        ctx.beginPath();
+        ctx.moveTo(sx,yTop);ctx.lineTo(sx+13,yTop);
+        ctx.lineTo(sx-15,yBottom);ctx.lineTo(sx-28,yBottom);
+        ctx.closePath();ctx.fill();
+      }
+      ctx.restore();
+    }
+    fillOmanStripes(bodyPath);
+    // The roof carries the same uninterrupted tricolour wrap as the body.
+    const roofPath=()=>{ctx.beginPath();ctx.moveTo(26,12);ctx.lineTo(40,0);ctx.lineTo(68,0);ctx.quadraticCurveTo(76,0,82,10);ctx.lineTo(87,17);ctx.lineTo(20,17);ctx.closePath();};
+    fillOmanStripes(roofPath,-35,125,-5,23);
+    bodyPath();ctx.strokeStyle='#f5ead2';ctx.lineWidth=2.2;ctx.stroke();
+    // Small ivory crossed-swords/khanjar-inspired badge on the side wrap.
+    ctx.strokeStyle='#fff8e8';ctx.lineWidth=1.8;ctx.lineCap='round';ctx.beginPath();
+    ctx.moveTo(12,22);ctx.lineTo(23,31);ctx.moveTo(23,22);ctx.lineTo(12,31);
+    ctx.moveTo(17.5,21);ctx.lineTo(17.5,33);ctx.moveTo(15,22);ctx.lineTo(20,22);
+    ctx.stroke();
+    // Windows remain coastal-glass coloured, with an ivory outline.
+    ctx.fillStyle='#bde8de';ctx.beginPath();ctx.moveTo(42,3);ctx.lineTo(66,3);ctx.quadraticCurveTo(72,3,77,13);ctx.lineTo(42,13);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#fffdf5';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(42,3);ctx.lineTo(66,3);ctx.quadraticCurveTo(72,3,77,13);ctx.lineTo(42,13);ctx.closePath();ctx.stroke();
+    ctx.fillStyle='#123b2f';ctx.fillRect(12,31,7,4);
+    ctx.fillStyle='#fff6d9';ctx.fillRect(92,28,8,6);
+    ctx.fillStyle='#d5ad68';ctx.fillRect(31,39,48,2.5);
+    // Wheels.
+    for(const wx of [25,81]){ctx.fillStyle='#101b17';ctx.beginPath();ctx.arc(wx,47,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#b6c5bb';ctx.beginPath();ctx.arc(wx,47,6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fffdf5';ctx.beginPath();ctx.arc(wx,47,2,0,Math.PI*2);ctx.fill();}
     ctx.restore();
   }
   function draw(){
