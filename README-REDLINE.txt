@@ -1,17 +1,22 @@
-REDLINE — Principles of Marketing (BSMK1102)
+REDLINE — PRINCIPLES OF MARKETING BUILD + HOST DATA MANAGEMENT
 
-Files
-- index.html: supplied REDLINE game updated to render every leaderboard row.
-- questions.js: replacement question bank with 105 scenario-based questions (15 per chapter) and 7 chapter metadata records.
+FILES
+- index.html: updated game, full leaderboard rendering, and Host data-management controls.
+- questions.js: 105 Principles of Marketing questions (15 per chapter) and 7 chapter metadata records.
+- FIREBASE-RULES-ADDON.txt: Firebase Realtime Database rules additions required for cross-device local-profile reset markers.
 
-Leaderboard fix
-The original renderLeaderboard(rows) used rows.slice(0,10).forEach(...), which discarded every sorted row after position 10. The updated function uses rows.forEach(...). refreshLeaderboard() already sorts the complete Firebase snapshot by best distance before calling renderLeaderboard(rows), so all returned entries now render in descending score order.
+HOST DATA MANAGEMENT
+1. Sign in through HOST LOGIN using the existing Host process.
+2. Open LEADERBOARD.
+3. DELETE DATA beside a listed player removes that player's Firebase leaderboard entry and disabled flag. It also writes a private reset marker for that player's Firebase UID. When the same player next starts REDLINE on that device, the local profile (name, question history, totals, best distance, coins and chapter counts) is cleared.
+4. RESET ALL GAME DATA requires a two-step confirmation. It clears the leaderboard, disabled-player flags and old individual reset markers, then writes one global reset marker. The current browser's local profile is cleared immediately; other players' local profiles clear the next time they start REDLINE.
 
-Validation
-- window.QUESTION_BANK has 105 records.
-- Each chapter 1–7 has exactly 15 records.
-- IDs are unique and sequential (C1-001 through C7-015).
-- Every question has the requested fields, four options, a valid answer index, and an allowed difficulty.
-- window.CHAPTERS has exactly 7 records.
+IMPORTANT LIMITATIONS
+- REDLINE's detailed profile is stored in browser localStorage, not centrally in Firebase. A host cannot directly erase an offline browser's storage. Reset markers make the game clear that local profile the next time it reconnects and starts a run. A device that never reconnects cannot be remotely wiped by a web page.
+- Only players with a cloud leaderboard entry appear in the individual-delete list. The game does not currently maintain a separate central directory of every player who has opened it.
+- The global reset removes the player data paths used by this code (leaderboard and disabled) and preserves game settings such as meta/leaderboardOpen.
+- Add the rules from FIREBASE-RULES-ADDON.txt to the existing Firebase rules before relying on cross-device reset markers. Merge the rules; do not replace the full ruleset.
+- Individual deletion and global reset are available only when the permanent Firebase Host identity is authenticated. The in-game Host password by itself does not grant database write access. Configure the existing HOST_FIREBASE_PASSWORD placeholder securely before deployment; never commit a real password to a public repository.
 
-Keep index.html and questions.js in the same directory when deploying the game.
+INSTALL
+Keep index.html and questions.js in the same folder. Upload both to the same hosting location, then confirm the Firebase rules are updated. The questions.js data format remains compatible with the existing REDLINE loader.

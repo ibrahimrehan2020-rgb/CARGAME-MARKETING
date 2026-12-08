@@ -1,0 +1,38 @@
+REDLINE HOST DATA RESET — FIREBASE REALTIME DATABASE RULES ADD-ON
+
+The updated index.html uses two reset-marker paths so a player's progress stored in local browser storage can be cleared the next time that player opens REDLINE.
+
+Merge the paths below into your EXISTING Firebase Realtime Database rules. Do not replace the entire rules document. In particular, preserve existing leaderboard, disabled-player, and meta rules that your game already uses.
+
+Permanent Host UID (matches index.html):
+fEf0IKZh4LbPTC4iLx8HUyHhfSz1
+
+JSON rules fragment to merge:
+
+{
+  "meta": {
+    "globalDataResetAt": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.uid === 'fEf0IKZh4LbPTC4iLx8HUyHhfSz1'"
+    }
+  },
+  "disabled": {
+    ".write": "auth != null && auth.uid === 'fEf0IKZh4LbPTC4iLx8HUyHhfSz1'"
+  },
+  "profileResetAt": {
+    ".write": "auth != null && auth.uid === 'fEf0IKZh4LbPTC4iLx8HUyHhfSz1'",
+    "$uid": {
+      ".read": "auth != null && auth.uid === $uid"
+    }
+  }
+}
+
+MERGE INSTRUCTIONS
+- Add meta/globalDataResetAt inside the existing meta object. Do not create a second meta key.
+- Add the Host .write permission to the existing disabled object. Keep any existing .read and child rules.
+- Add profileResetAt as a new root child.
+- The leaderboard parent must continue to allow the authenticated Host to delete leaderboard records. The pre-existing REDLINE reset control already used this Host capability.
+- A parent-level .write on disabled and profileResetAt is intentional: a full reset removes those whole branches. The rule still limits writes to the permanent Host UID.
+- Players can read the global reset time and only their own profile-reset timestamp. Players cannot write either marker.
+
+Test the merged rules in Firebase Rules Simulator before publishing. Do not loosen root-level read/write permissions. If these rules are not added, the game remains playable, but cross-device local-profile resets can fail; the app reports marker-read errors in the browser console.
