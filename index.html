@@ -279,7 +279,7 @@ body:before{
         <button class="primary" id="startBtn" type="button">Start driving <span aria-hidden="true">→</span></button>
         <button class="secondary" id="leaderboardBtn" type="button">🏆 LEADERBOARD</button>
         <button class="secondary" id="hostAccessBtn" type="button">🔒 HOST LOGIN</button>
-        <span class="hint">Jump with SPACE / ↑ / W or tap JUMP.<br>Questions pause the road until you answer.</span>
+        <span class="hint">Jump with SPACE / ↑ / W or tap JUMP.<br>Start with 30 lives · earn +1 life for every 5 consecutive correct answers.<br>Questions pause the road until you answer.</span>
       </div>
       <div class="error" id="loadError">The question bank did not load. Keep index.html and questions.js together in the same folder.</div>
       <div class="qr-card" aria-label="Scan to play REDLINE"><div class="qr-code" id="qrCode" aria-label="QR code for REDLINE game"></div></div>
@@ -318,7 +318,7 @@ body:before{
     <div class="hud">
       <div class="hud-item"><div class="hud-label">Distance</div><div class="hud-value"><span id="distanceValue">0</span> <small>m</small></div></div>
       <div class="hud-item"><div class="hud-label">Stage</div><div class="hud-value" id="stageValue">01</div></div>
-      <div class="hud-item"><div class="hud-label">Lives</div><div class="hud-value" id="livesValue">♥ 15</div></div>
+      <div class="hud-item"><div class="hud-label">Lives</div><div class="hud-value" id="livesValue">♥ 30</div></div>
       <div class="hud-item"><div class="hud-label">Questions cleared</div><div class="hud-value" id="questionsValue">0</div></div>
       <div class="hud-item"><div class="hud-label">Coins</div><div class="hud-value" id="coinsValue">0</div></div>
       <button class="pause-btn" id="pauseBtn" type="button">Ⅱ PAUSE</button>
@@ -433,7 +433,7 @@ body:before{
   let player = {x:142,y:GROUND-52,w:104,h:52,vy:0,onGround:true,tilt:0};
   let obstacles = [], particles = [], coins = [], distance = 0, nextQuestionAt = 100;
   let runCoins = 0, coinSpawnTimer = 1.1;
-  let lives = 15, correctCount = 0, wrongCount = 0, runAnswered = 0, stage = 1;
+  let lives = 30, correctCount = 0, correctStreak = 0, wrongCount = 0, runAnswered = 0, stage = 1;
   let spawnTimer = 0.8, roadOffset = 0, sceneryOffset = 0, lastChapter = 0;
   let profile = loadProfile();
   let stageUsed = [];
@@ -711,7 +711,7 @@ body:before{
     profile.name = entered || profile.name || 'Racer';
     $('playerName').value = profile.name;
     saveProfile();
-    distance=0;nextQuestionAt=100;lives=15;correctCount=0;wrongCount=0;runAnswered=0;stage=1;stageUsed=[];lastChapter=0;
+    distance=0;nextQuestionAt=100;lives=30;correctCount=0;correctStreak=0;wrongCount=0;runAnswered=0;stage=1;stageUsed=[];lastChapter=0;
     player={x:142,y:GROUND-52,w:104,h:52,vy:0,onGround:true,tilt:0};
     obstacles=[];particles=[];coins=[];runCoins=0;coinSpawnTimer=1.1;spawnTimer=.8;roadOffset=0;sceneryOffset=0;invulnerable=0;
     $('startScreen').style.display='none';$('gameScreen').style.display='flex';
@@ -767,13 +767,20 @@ body:before{
     const checkpointDistance=Math.floor(distance);
     if(correct){
       correctCount++;profile.correct++;
+      let earnedLife = false;
+      if(!hostMode){
+        correctStreak++;
+        if(correctStreak % 5 === 0){ lives++; earnedLife = true; }
+      }
       $('questionFeedback').className='feedback good';
-      $('questionFeedback').textContent='Correct! '+activeQuestion.explanation;
+      $('questionFeedback').textContent=(earnedLife ? `Correct! Five in a row — +1 extra life! You now have ${lives} lives. ` : 'Correct! ')+activeQuestion.explanation;
+      if(earnedLife) toast('FIVE IN A ROW — +1 LIFE');
     }else{
       wrongCount++;profile.wrong++;
+      correctStreak=0;
       distance=Math.max(0,distance-50);
       $('questionFeedback').className='feedback bad';
-      $('questionFeedback').textContent='Not quite. You lose 50 metres and roll back to '+Math.floor(distance)+' m. '+activeQuestion.explanation;
+      $('questionFeedback').textContent='Not quite. Your consecutive-correct streak has reset. You lose 50 metres and roll back to '+Math.floor(distance)+' m. '+activeQuestion.explanation;
     }
     profile.best=Math.max(Number(profile.best)||0,checkpointDistance);
     profile.totalAnswered++;runAnswered++;profile.history.push(activeQuestion.id);profile.history=profile.history.slice(-100);
@@ -806,7 +813,7 @@ body:before{
   }
   function collide(a,b){return a.x+12<b.x+b.w-8&&a.x+a.w-10>b.x+8&&a.y+9<GROUND+10&&a.y+a.h-5>GROUND-b.h+4;}
   function loseLife(){
-    // Host players have unlimited lives; regular players use the 15-life run.
+    // Authenticated Host players have unlimited lives; regular players start each run with 30 lives.
     if(!hostMode) lives--;
     invulnerable=1.45;
     for(let i=0;i<14;i++)particles.push({x:player.x+player.w/2,y:GROUND-15,vx:rand(-140,140),vy:rand(-190,-20),life:rand(.25,.65),size:rand(2,6),color:'#ff7858'});
