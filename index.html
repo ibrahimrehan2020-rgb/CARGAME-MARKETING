@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101318">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>REDLINE — Mile Marker Run</title>
+<style>
+:root{--bg:#101318;--panel:#191f27;--panel2:#222a34;--red:#ff4e42;--orange:#ff9d43;--text:#f5f7fa;--muted:#a7b0bd;--green:#52d6a1;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% -10%,#303946 0,#161b22 42%,#0d1014 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}body{padding:20px;display:flex;justify-content:center;align-items:flex-start}.app{width:min(1120px,100%)}button,input{font:inherit}button{cursor:pointer}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 14px}.brand{display:flex;align-items:center;gap:10px;font-weight:1000;letter-spacing:.18em;font-size:15px}.brand-mark{width:33px;height:33px;border-radius:10px;background:linear-gradient(145deg,var(--red),#b62531);display:grid;place-items:center;box-shadow:0 6px 18px #ff4e4235}.brand-mark svg{width:21px}.top-tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#c5ccd5;border:1px solid var(--line);padding:7px 10px;border-radius:999px}.screen{border:1px solid #ffffff17;border-radius:22px;background:linear-gradient(145deg,#202833,#14191f 70%);box-shadow:0 22px 70px #0007;overflow:hidden}.start-screen{padding:clamp(22px,5vw,52px);position:relative;min-height:500px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}.start-copy{position:relative;z-index:1}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.24em;color:var(--orange);text-transform:uppercase}.hero-title{font-size:clamp(54px,9vw,102px);line-height:.88;letter-spacing:-.075em;font-weight:1000;margin:16px 0 17px}.hero-title span{color:var(--red);text-shadow:0 8px 35px #ff4e4230}.hero-sub{font-size:clamp(15px,2vw,19px);line-height:1.6;color:#c1cad4;max-width:490px;margin:0 0 22px}.stats{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 25px}.stat-chip{font-size:12px;color:#d5dbe2;background:#ffffff0a;border:1px solid var(--line);padding:8px 11px;border-radius:10px}.stat-chip strong{color:white}.name-label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:800;margin-bottom:7px}.name-input{width:min(330px,100%);border:1px solid #ffffff20;background:#0f141a;color:white;border-radius:11px;padding:13px 14px;outline:none}.name-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff9d4320}.primary{border:0;border-radius:12px;padding:14px 22px;color:#fff;background:linear-gradient(100deg,#ff493f,#ff8246);font-weight:1000;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 8px 22px #ff4e4230;transition:transform .15s,filter .15s}.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary:active{transform:translateY(1px)}.start-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:15px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.car-art{min-height:310px;position:relative;display:flex;align-items:center;justify-content:center}.car-art:before{content:"";position:absolute;inset:12% 0 10%;border-radius:50%;background:radial-gradient(ellipse,#ff69401c,transparent 65%)}.car-art svg{width:100%;max-width:460px;overflow:visible;filter:drop-shadow(0 24px 23px #0008);position:relative;animation:float 3.4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px)}}.road-line{position:absolute;left:2%;right:2%;bottom:24px;height:3px;background:repeating-linear-gradient(90deg,#ffffff70 0 35px,transparent 35px 60px);opacity:.55}.chapter-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:16px}.chapter-pill{border:1px solid var(--line);background:#ffffff08;border-radius:9px;padding:9px 5px;text-align:center;color:#d9e0e8;font-size:10px;font-weight:800;min-width:0}.chapter-pill b{display:block;color:var(--orange);font-size:12px;margin-bottom:3px}.game-screen{display:none;padding:14px}.hud{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:8px;margin-bottom:10px}.hud-item{background:#0f141a;border:1px solid var(--line);border-radius:11px;padding:10px 12px;min-width:0}.hud-label{font-size:9px;color:#98a4b2;letter-spacing:.14em;text-transform:uppercase;font-weight:900}.hud-value{font-size:19px;font-weight:1000;margin-top:3px;white-space:nowrap}.hud-value small{font-size:11px;color:var(--muted)}.pause-btn,.quit-game-btn{border:1px solid var(--line);background:#ffffff0b;color:#fff;border-radius:11px;padding:0 14px;font-size:12px;font-weight:900;letter-spacing:.08em;white-space:nowrap}.quit-game-btn{border-color:#ff625a66;background:#d832321f;color:#ffd9d6}.quit-game-btn:hover{background:#d8323240}.canvas-wrap{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:15px;border:1px solid #ffffff16;background:#27323c;touch-action:pan-y}.canvas-wrap canvas{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/7;margin:0 auto;touch-action:pan-y}.under-canvas{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px 2px;flex-wrap:wrap}.progress{flex:1;min-width:180px}.progress-head{display:flex;justify-content:space-between;font-size:10px;color:#b9c3ce;text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:6px}.progress-track{height:7px;border-radius:99px;background:#ffffff14;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--orange));border-radius:99px;transition:width .1s}.jump-btn{border:0;border-radius:12px;background:linear-gradient(145deg,#ff5c43,#d82d3c);color:white;min-width:130px;padding:14px 18px;font-weight:1000;letter-spacing:.13em;box-shadow:0 6px 18px #ff4e4230;touch-action:manipulation}.controls-note{font-size:11px;color:#9ca8b5}.overlay{display:none;position:fixed;inset:0;z-index:10;background:#05070bd9;backdrop-filter:blur(8px);padding:16px;align-items:center;justify-content:center;overflow-y:auto}.dialog{width:min(680px,100%);max-height:min(92vh,900px);overflow-y:auto;background:linear-gradient(150deg,#242d38,#151a21);border:1px solid #ffffff24;border-radius:20px;padding:clamp(19px,4vw,30px);box-shadow:0 30px 100px #0009}.dialog-kicker{color:var(--orange);font-size:10px;letter-spacing:.17em;text-transform:uppercase;font-weight:1000}.dialog h2{font-size:clamp(23px,4vw,33px);line-height:1.12;margin:9px 0 14px}.scenario{font-size:13px;line-height:1.6;color:#c3cbd5;background:#ffffff08;border-left:3px solid var(--orange);padding:12px 14px;border-radius:0 9px 9px 0;margin:13px 0}.question-text{font-size:17px;line-height:1.45;font-weight:800;margin:15px 0}.options{display:grid;gap:8px;margin:15px 0}.option{width:100%;text-align:left;border-radius:10px;padding:12px 14px;background:#ffffff08;color:#edf1f5;border:1px solid #ffffff17;font-size:13px;line-height:1.4;transition:.12s}.option:hover{background:#ffffff12;border-color:#ffffff40}.option.selected{border-color:var(--orange);background:#ff9d431b;box-shadow:0 0 0 2px #ff9d4320}.option.correct{border-color:var(--green);background:#52d6a11a}.option.incorrect{border-color:var(--red);background:#ff4e4218}.feedback{display:none;border-radius:11px;padding:13px 14px;line-height:1.55;font-size:13px;margin:14px 0;background:#ffffff0a;color:#d5dce4}.feedback.good{display:block;border:1px solid #52d6a150}.feedback.bad{display:block;border:1px solid #ff4e4260}.dialog-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}.dialog-actions .primary{min-width:150px}.secondary{border:1px solid #ffffff24;background:#ffffff0b;color:#fff;border-radius:11px;padding:12px 15px;font-weight:800}.small-muted{color:#aab4c0;font-size:11px}.modal-center{text-align:center;padding:22px 6px}.modal-center .big-symbol{font-size:54px}.modal-center p{color:#bfc8d2;line-height:1.6}.error{display:none;background:#421e22;border:1px solid #ff5757;color:#ffd9d9;padding:12px;border-radius:10px;margin-top:12px;font-size:12px}.mobile-help{display:none}
+.leaderboard-list{display:grid;gap:8px;margin:18px 0 4px;padding:0;list-style:none}.leaderboard-row{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;padding:12px;border:1px solid #ffffff17;background:#ffffff08;border-radius:11px}.leaderboard-rank{font-weight:1000;color:var(--orange)}.leaderboard-player{font-weight:900;overflow-wrap:anywhere}.leaderboard-meta{font-size:11px;color:var(--muted);margin-top:3px}.leaderboard-score{font-weight:1000;font-size:17px;text-align:right}.leaderboard-status{font-size:12px;line-height:1.5;color:#bfc8d2;min-height:20px}.leaderboard-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:15px}
+@media(max-width:760px){.hud{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 42px 42px}.hud-item:nth-child(4){display:none}.hud-item:nth-child(5){grid-column:1/3}.pause-btn{grid-column:3;grid-row:1/3;padding:0 3px;font-size:9px}.quit-game-btn{grid-column:4;grid-row:1/3;padding:0 2px;font-size:9px}.qr-card{width:auto;max-width:max-content}.qr-copy{display:none}}
+.top-actions{display:flex;align-items:center;gap:8px}.utility-btn{border:1px solid var(--line);background:#ffffff0b;color:#fff;border-radius:10px;padding:9px 12px;font-size:11px;font-weight:900;letter-spacing:.06em}.qr-card{display:flex;align-items:center;gap:13px;margin-top:18px;padding:12px;border:1px solid #ffffff18;background:#ffffff08;border-radius:13px;width:max-content;max-width:100%}.qr-code{width:92px;height:92px;background:#fff;border-radius:8px;padding:5px;display:grid;place-items:center;flex:0 0 92px}.qr-code img,.qr-code canvas{max-width:82px!important;max-height:82px!important}.qr-copy{font-size:11px;line-height:1.45;color:#b8c2ce;max-width:180px}.qr-copy strong{display:block;color:#fff;font-size:12px;margin-bottom:4px}
+#gameCanvas{max-width:100%;height:auto;touch-action:pan-y}.jump-btn{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+@media(max-width:760px){body{padding:8px;min-height:100dvh}.app{width:100%}.topline{margin-bottom:10px}.start-screen{grid-template-columns:1fr;gap:0;padding:24px 20px 16px;min-height:auto}.hero-title{font-size:clamp(58px,17vw,88px)}.car-art{min-height:180px;max-height:210px;margin-top:-3px}.car-art svg{max-height:200px}.road-line{bottom:9px}.chapter-strip{grid-template-columns:repeat(4,1fr)}.chapter-pill{padding:8px 3px}.chapter-pill:nth-child(n+5){display:block}.hud{grid-template-columns:repeat(2,1fr) auto;}.hud-item{padding:8px 9px}.hud-item:nth-child(4){display:none}.hud-value{font-size:16px}.pause-btn{grid-column:3;grid-row:1/3}.game-screen{padding:8px}.canvas-wrap canvas{width:100%;height:auto;max-width:100%;aspect-ratio:16/7;object-fit:contain}.under-canvas{align-items:stretch}.progress{min-width:100%;order:2}.jump-btn{flex:1;min-height:54px}.controls-note{flex:1;align-self:center}.mobile-help{display:inline}.qr-card{width:100%;max-width:100%;margin-top:14px}.qr-copy{max-width:none}.utility-btn{padding:8px 9px;font-size:10px}.top-tag{padding:6px 8px}.overlay{padding:9px}.dialog{border-radius:16px}.question-text{font-size:15px}.option{padding:11px 12px}}
+@media(max-width:390px){.qr-code{width:82px;height:82px;flex-basis:82px}.qr-code img,.qr-code canvas{max-width:72px!important;max-height:72px!important}.top-actions{gap:5px}.hero-title{font-size:54px}.stat-chip{font-size:10px}.brand{font-size:12px}.top-tag{font-size:9px}.hud-value{font-size:14px}.jump-btn{min-width:105px}}
+
+/* PHONE FIT: scale the complete game shell, not only the canvas. */
+@media(max-width:760px){
+  html,body{width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden}
+  body{padding:0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+  .app{--ui-scale:1;width:calc(100% / var(--ui-scale,1));height:calc(100dvh / var(--ui-scale,1));max-width:none;min-height:0;display:flex;flex-direction:column;overflow:hidden;transform:scale(var(--ui-scale,1));transform-origin:top center}
+  .topline{flex:0 0 auto;min-height:40px;margin:0;padding:5px 8px;gap:5px}
+  .brand{font-size:12px;letter-spacing:.12em;white-space:nowrap}
+  .top-actions{gap:5px;flex:0 0 auto}
+  .top-tag{display:none}
+  .utility-btn{padding:7px 8px;font-size:9px;white-space:nowrap}
+  .screen{min-height:0;border-radius:12px}
+  .start-screen{flex:1;min-height:0;grid-template-columns:1fr;gap:0;padding:18px 16px 12px;overflow:auto;align-content:center}
+  .hero-title{font-size:clamp(48px,14vw,78px);margin:9px 0 10px}
+  .hero-sub{font-size:12px;line-height:1.4;margin-bottom:12px}
+  .car-art{min-height:115px;max-height:140px;margin-top:0}
+  .car-art svg{max-height:135px}
+  .road-line{bottom:5px}
+  .game-screen{flex:1;min-height:0;display:none;flex-direction:column;overflow:hidden;padding:6px;gap:0}
+  .hud{flex:0 0 auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 5px}
+  .hud-item{padding:5px 7px;border-radius:8px}
+  .hud-label{font-size:8px;letter-spacing:.08em}
+  .hud-value{font-size:13px;margin-top:1px}
+  .hud-value small{font-size:9px}
+  .pause-btn{grid-column:auto;grid-row:auto;min-height:36px;padding:4px 6px;font-size:9px;border-radius:8px}
+  .canvas-wrap{flex:1 1 0;min-height:90px;width:100%;border-radius:9px}
+  #gameCanvas{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;aspect-ratio:auto;margin:auto}
+  
+  
+  
+  
+  
+  .under-canvas{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(92px,.55fr);grid-template-areas:'note jump' 'progress progress';gap:5px;padding:5px 0 0;align-items:center}
+  .controls-note{grid-area:note;font-size:9px;line-height:1.2;min-width:0}
+  .jump-btn{grid-area:jump;min-width:0;min-height:40px;padding:7px 8px;font-size:11px;border-radius:9px}
+  .progress{grid-area:progress;min-width:0;width:100%;order:initial}
+  .progress-head{font-size:8px;margin-bottom:3px}
+  .progress-track{height:5px}
+  .overlay{padding:7px;align-items:center}
+  .dialog{max-height:calc(100dvh - 14px);padding:15px;border-radius:13px}
+  .question-text{font-size:14px;margin:10px 0}
+  .scenario{font-size:11px;line-height:1.4;padding:9px 10px;margin:8px 0}
+  .options{gap:6px;margin:9px 0}
+  .option{padding:9px 10px;font-size:11px;line-height:1.3}
+  .dialog-actions{gap:7px;margin-top:9px}
+  .dialog-actions .primary,.secondary,.primary{padding:10px 12px;font-size:11px;min-width:0}
+  .leaderboard-list{margin:9px 0 3px;gap:5px}
+  .leaderboard-row{grid-template-columns:26px minmax(0,1fr) auto;padding:8px;gap:6px}
+  .leaderboard-meta{font-size:9px}
+  .leaderboard-score{font-size:13px}
+}
+@media(max-width:380px){
+  .brand{font-size:11px}
+  .utility-btn{font-size:8px;padding:6px}
+  .hud-label{font-size:7px}
+  .hud-value{font-size:12px}
+  
+  
+  .controls-note{font-size:8px}
+}
+
+
+/* REDLINE AUTO DEVICE FIT — no manual scale slider and no fullscreen control. */
+html,body{overflow-x:hidden}
+.app{width:min(1440px,100%);max-width:1440px}
+#gameCanvas{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:16/7;object-fit:contain}
+#portraitNotice{display:none}
+#portraitNotice .portrait-card{width:min(86vw,340px);padding:26px 22px;text-align:center;border-radius:20px;background:linear-gradient(145deg,#252f3b,#14191f);border:1px solid #ffffff24;box-shadow:0 22px 70px #0009}
+#portraitNotice .portrait-icon{font-size:48px;color:var(--orange);line-height:1}
+#portraitNotice h2{margin:14px 0 8px;font-size:22px}
+#portraitNotice p{margin:0;color:#bfc8d2;line-height:1.5;font-size:13px}
+.host-active{border-color:#ff9d4370!important;color:#ffd39d!important;background:#ff9d4315!important}
+@media(min-width:761px){
+  body{padding:24px 28px}
+  .app{width:min(1440px,100%)}
+  .game-screen{padding:18px}
+  .canvas-wrap{width:100%;min-height:300px}
+  .game-screen #gameCanvas{width:100%;height:auto;max-height:66vh}
+}
+@media(max-width:760px) and (pointer:coarse){
+  html,body{width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden}
+  body{padding:0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+  .app{width:calc(100vw / var(--ui-scale,1));height:calc(100dvh / var(--ui-scale,1));max-width:none;min-height:0;display:flex;flex-direction:column;overflow:hidden;transform:scale(var(--ui-scale,1));transform-origin:top center}
+  .topline{flex:0 0 auto;min-height:38px;margin:0;padding:4px 9px;gap:5px}
+  .brand{font-size:12px;letter-spacing:.12em;white-space:nowrap}
+  .top-actions{gap:4px}
+  .screen{min-height:0;border-radius:11px}
+  .start-screen{flex:1;min-height:0;grid-template-columns:1fr;gap:0;padding:13px 15px 10px;overflow:auto;align-content:center}
+  .hero-title{font-size:clamp(48px,14vw,76px);margin:8px 0 9px}
+  .hero-sub{font-size:12px;line-height:1.35;margin-bottom:10px}
+  .car-art{min-height:105px;max-height:125px;margin-top:0}
+  .car-art svg{max-height:120px}
+  .road-line{bottom:5px}
+  .start-actions{gap:7px;margin-top:9px}
+  .start-actions .hint{flex-basis:100%;font-size:10px}
+  .start-actions button{padding:10px 11px;font-size:10px}
+  .qr-card{margin-top:9px;padding:6px;gap:6px}
+  .qr-code{width:66px;height:66px;flex-basis:66px}
+  .qr-code img,.qr-code canvas{max-width:58px!important;max-height:58px!important}
+  .game-screen{flex:1;min-height:0;display:none;flex-direction:column;overflow:hidden;padding:6px;gap:0}
+  .hud{flex:0 0 auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 5px}
+  .hud-item{padding:5px 6px;border-radius:7px}
+  .hud-item:nth-child(4){display:block}
+  .hud-label{font-size:7px;letter-spacing:.06em}
+  .hud-value{font-size:12px;margin-top:1px}
+  .hud-value small{font-size:8px}
+  .pause-btn{grid-column:auto;grid-row:auto;min-height:31px;padding:3px 5px;font-size:8px;border-radius:7px}
+  .canvas-wrap{flex:1 1 0;min-height:0;width:100%;border-radius:8px}
+  .game-screen #gameCanvas{width:100%;height:100%;max-width:100%;max-height:100%;aspect-ratio:auto;object-fit:contain;margin:auto}
+  .under-canvas{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,.55fr);grid-template-areas:'note jump' 'progress progress';gap:4px;padding:5px 0 0;align-items:center}
+  .controls-note{grid-area:note;font-size:8px;line-height:1.15;min-width:0}
+  .jump-btn{grid-area:jump;min-width:0;min-height:38px;padding:6px 7px;font-size:10px;border-radius:8px}
+  .progress{grid-area:progress;min-width:0;width:100%;order:initial}
+  .progress-head{font-size:7px;margin-bottom:3px}
+  .progress-track{height:5px}
+  .overlay{padding:7px;align-items:center}
+  .dialog{max-height:calc(100dvh - 14px);padding:13px;border-radius:12px}
+  .question-text{font-size:13px;margin:8px 0}
+  .scenario{font-size:10px;line-height:1.35;padding:8px 9px;margin:7px 0}
+  .options{gap:5px;margin:8px 0}
+  .option{padding:8px 9px;font-size:10px;line-height:1.25}
+  .dialog-actions{gap:6px;margin-top:8px}
+}
+body.phone-landscape #appShell{display:none!important}
+body.phone-landscape #portraitNotice{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:#0c1016;padding:16px}
+
+
+[hidden]{display:none!important}
+.danger{border:1px solid #ff5b5266;border-radius:12px;padding:12px 16px;color:#ffd4d1;background:#d832321f;font-weight:1000;letter-spacing:.08em}
+.danger:hover{background:#d8323240}
+/* In-run quit controls: one common set for Host and regular players. */
+.hud{grid-template-columns:repeat(5,minmax(0,1fr)) auto auto}
+.pause-btn{min-width:88px;min-height:42px}
+.quit-game-btn{min-width:78px;min-height:42px}
+@media(max-width:760px){
+  .hud{grid-template-columns:repeat(3,minmax(0,1fr)) 38px 38px;gap:4px}
+  .hud-item:nth-child(4){display:none!important}
+  .hud-item:nth-child(5){grid-column:1/4}
+  .pause-btn,.quit-game-btn{grid-column:auto;grid-row:1/3;min-width:0;min-height:0;width:38px;padding:3px 1px;font-size:8px;letter-spacing:0;border-radius:7px;white-space:normal}
+  .pause-btn{grid-column:4}
+  .quit-game-btn{grid-column:5}
+}
+</style>
+</head>
+<body>
+<div id="portraitNotice" role="status" aria-live="polite">
+  <div class="portrait-card"><div class="portrait-icon">↻</div><h2>Turn your phone upright</h2><p>REDLINE plays in portrait mode on phones.</p></div>
+</div>
+<div class="app" id="appShell">
+  <div class="topline">
+    <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 15h3l2-7h8l3 7h2M5 15h14M8 8l2-4h5l2 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="17" r="2" fill="white"/><circle cx="17" cy="17" r="2" fill="white"/></svg></span> REDLINE</div>
+    <div class="top-actions"><div class="top-tag">Mile Marker Run · 2D Edition</div></div>
+  </div>
+
+  <section class="screen start-screen" id="startScreen">
+    <div class="start-copy">
+      <div class="eyebrow">Drive fast. Think faster.</div>
+      <h1 class="hero-title">MILE<br><span>MARKER</span></h1>
+      <p class="hero-sub">A 2D car platformer. Keep moving, jump over roadblocks, and survive the run. Every 100 metres, the road pauses for a Principles of Marketing challenge.</p>
+      <label class="name-label" for="playerName">Driver name</label>
+      <input class="name-input" id="playerName" maxlength="20" autocomplete="nickname" placeholder="Enter your racer name">
+      <div class="start-actions">
+        <button class="primary" id="startBtn" type="button">Start driving <span aria-hidden="true">→</span></button>
+        <button class="secondary" id="leaderboardBtn" type="button">🏆 LEADERBOARD</button>
+        <button class="secondary" id="hostAccessBtn" type="button">🔒 HOST LOGIN</button>
+        <span class="hint">Jump with SPACE / ↑ / W or tap JUMP.<br>Questions pause the road until you answer.</span>
+      </div>
+      <div class="error" id="loadError">The question bank did not load. Keep index.html and questions.js together in the same folder.</div>
+      <div class="qr-card" aria-label="Scan to play REDLINE"><div class="qr-code" id="qrCode" aria-label="QR code for REDLINE game"></div></div>
+    </div>
+    <div class="car-art" aria-hidden="true">
+      <svg viewBox="0 0 520 300" fill="none">
+        <ellipse cx="270" cy="254" rx="200" ry="20" fill="#090d12" opacity=".45"/>
+        <path d="M55 203 79 164q12-20 38-25l61-13 47-57q15-18 40-18h91q28 0 47 22l45 53 35 11q20 7 25 27l8 37q4 19-15 22H72q-25 0-17-20Z" fill="#e83c3d" stroke="#ff8c68" stroke-width="5"/>
+        <path d="m189 126 45-55q10-12 30-12h89q19 0 32 15l45 52H189Z" fill="#a9e5f3" stroke="#ffe3d3" stroke-width="5"/>
+        <path d="m268 61-3 65m88-65 31 65" stroke="#4d778b" stroke-width="5"/>
+        <path d="M73 177h40m292 0h45" stroke="#ffbf77" stroke-width="9" stroke-linecap="round"/>
+        <path d="M133 145h42m221 0h29" stroke="#7e1e2c" stroke-width="7" stroke-linecap="round"/>
+        <path d="M54 207h419" stroke="#8f1d2c" stroke-width="8"/>
+        <circle cx="151" cy="216" r="43" fill="#10141a" stroke="#394451" stroke-width="8"/><circle cx="151" cy="216" r="21" fill="#9ba6b1"/><circle cx="151" cy="216" r="8" fill="#e5e9ed"/>
+        <circle cx="407" cy="216" r="43" fill="#10141a" stroke="#394451" stroke-width="8"/><circle cx="407" cy="216" r="21" fill="#9ba6b1"/><circle cx="407" cy="216" r="8" fill="#e5e9ed"/>
+        <path d="M230 174h100" stroke="#ffb19a" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      </svg>
+      <div class="road-line"></div>
+    </div>
+  </section>
+
+  <section class="screen game-screen" id="gameScreen">
+    <div class="hud">
+      <div class="hud-item"><div class="hud-label">Distance</div><div class="hud-value"><span id="distanceValue">0</span> <small>m</small></div></div>
+      <div class="hud-item"><div class="hud-label">Stage</div><div class="hud-value" id="stageValue">01</div></div>
+      <div class="hud-item"><div class="hud-label">Lives</div><div class="hud-value" id="livesValue">♥ 15</div></div>
+      <div class="hud-item"><div class="hud-label">Questions cleared</div><div class="hud-value" id="questionsValue">0</div></div>
+      <div class="hud-item"><div class="hud-label">Coins</div><div class="hud-value" id="coinsValue">0</div></div>
+      <button class="pause-btn" id="pauseBtn" type="button">Ⅱ PAUSE</button>
+      <button class="quit-game-btn" id="gameQuitBtn" type="button" aria-label="Quit run and return to main menu">✕ QUIT</button>
+    </div>
+    <div class="canvas-wrap" id="gameViewport"><canvas id="gameCanvas" width="960" height="420" aria-label="2D side-scrolling car platformer"></canvas></div>
+    <div class="under-canvas">
+      <div class="controls-note">SPACE / ↑ / W <b>or</b> tap JUMP <span class="mobile-help"> · avoid the roadblocks</span></div>
+      <button class="jump-btn" id="jumpBtn" type="button">↑ &nbsp; JUMP</button>
+      <div class="progress"><div class="progress-head"><span>Next question checkpoint</span><span id="checkpointText">100 m</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" id="questionOverlay" role="dialog" aria-modal="true" aria-labelledby="questionTitle">
+  <div class="dialog">
+    <div class="dialog-kicker" id="questionKicker">100 METRE CHECKPOINT · CHAPTER 1</div>
+    <h2 id="questionTitle">Roadside challenge</h2>
+    <div class="scenario" id="questionScenario"></div>
+    <div class="question-text" id="questionPrompt"></div>
+    <div class="options" id="questionOptions"></div>
+    <div class="feedback" id="questionFeedback" aria-live="polite"></div>
+    <div class="dialog-actions">
+      <span class="small-muted" id="questionProgress">Choose the best answer.</span>
+      <button class="primary" id="submitAnswerBtn" type="button" disabled>Submit answer</button>
+      <button class="primary" id="continueBtn" type="button" style="display:none">Back to road →</button>
+      <button class="secondary" id="questionQuitBtn" type="button">QUIT</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="pauseOverlay" role="dialog" aria-modal="true">
+  <div class="dialog modal-center">
+    <div class="big-symbol">Ⅱ</div><div class="dialog-kicker">Pit stop</div><h2>Run paused</h2><p>Your car is safely stopped. Ready to get moving again?</p>
+    <button class="primary" id="resumeBtn" type="button">Resume run →</button>
+    <button class="secondary" id="pauseQuitBtn" type="button" style="margin-left:8px">QUIT</button>
+  </div>
+</div>
+
+<div class="overlay" id="endOverlay" role="dialog" aria-modal="true">
+  <div class="dialog modal-center">
+    <div class="big-symbol">🏁</div><div class="dialog-kicker">Run complete</div><h2 id="endTitle">Car needs a repair.</h2><p id="endMessage">You made it a long way. Your question progress is saved on this device.</p>
+    <div class="dialog-actions" style="justify-content:center">
+      <button class="primary" id="restartBtn" type="button">↻ RESTART</button>
+      <button class="secondary" id="quitBtn" type="button">QUIT</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="leaderboardOverlay" role="dialog" aria-modal="true" aria-labelledby="leaderboardTitle">
+  <div class="dialog">
+    <div class="dialog-kicker">REDLINE GLOBAL SCORES</div>
+    <h2 id="leaderboardTitle">🏆 Leaderboard</h2>
+    <div class="leaderboard-status" id="leaderboardStatus" aria-live="polite">Connecting to leaderboard…</div>
+    <ol class="leaderboard-list" id="leaderboardList"></ol>
+    <div class="leaderboard-actions">
+      <button class="secondary" id="leaderboardRefresh" type="button">↻ REFRESH</button>
+      <button class="danger" id="leaderboardReset" type="button" hidden>RESET LEADERBOARD</button>
+      <button class="primary" id="leaderboardClose" type="button">CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="hostOverlay" role="dialog" aria-modal="true" aria-labelledby="hostTitle">
+  <div class="dialog">
+    <div class="dialog-kicker">REDLINE HOST ACCESS</div>
+    <h2 id="hostTitle">🔒 Host login</h2>
+    <p class="small-muted">Enter the in-game Host password to unlock unlimited coins and play as Host.</p>
+    <label class="name-label" for="hostPassword">Host password</label>
+    <input class="name-input" id="hostPassword" type="password" autocomplete="off" placeholder="Host password">
+    <div class="dialog-actions">
+      <button class="secondary" id="hostCancel" type="button">CANCEL</button>
+      <button class="primary" id="hostLogin" type="button">UNLOCK HOST</button>
+    </div>
+    <div class="leaderboard-status" id="hostStatus" aria-live="polite"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="questions.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const bank = Array.isArray(window.QUESTION_BANK) ? window.QUESTION_BANK : [];
+  const chapters = Array.isArray(window.CHAPTERS) ? window.CHAPTERS : [];
+  const BANK_KEY = 'redline_milemarker_profile_v1';
+  const GAME_URL = window.location.origin + window.location.pathname;
+  const HOST_PASSWORD = 'HOST2026';
+  const HOST_EMAIL = 'ibrahimrehan2020@gmail.com';
+  // Replace this placeholder with your Firebase Email/Password sign-in password yourself.
+  // It is used silently after HOST2026; the browser will not display a Firebase password prompt.
+  const HOST_FIREBASE_PASSWORD = 'CHANGE_THIS_FIREBASE_PASSWORD';
+  const HOST_UID = 'fEf0IKZh4LbPTC4iLx8HUyHhfSz1';
+  const firebaseConfig = {
+    apiKey: 'AIzaSyDbEnZ_qwISNS66EkLlHzZp2jEfEFlgFeY',
+    authDomain: 'redline--er.firebaseapp.com',
+    databaseURL: 'https://redline--er-default-rtdb.asia-southeast1.firebasedatabase.app',
+    projectId: 'redline--er',
+    storageBucket: 'redline--er.firebasestorage.app',
+    messagingSenderId: '570707836700',
+    appId: '1:570707836700:web:b7cde11c5a33a162be04d9'
+  };
+  let leaderboardDb = null, leaderboardAuth = null, leaderboardUid = null, leaderboardReady = null;
+  let hostDb = null, hostAuth = null, hostUid = null, hostReady = null, hostMode = false, hostAdminReady = false, hostAuthError = '';
+  const canvas = $('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height, GROUND = 326;
+  let mode = 'menu', frame = 0, previousTime = 0, raf = 0;
+  let selectedIndex = -1, activeQuestion = null, invulnerable = 0;
+  let player = {x:142,y:GROUND-52,w:104,h:52,vy:0,onGround:true,tilt:0};
+  let obstacles = [], particles = [], coins = [], distance = 0, nextQuestionAt = 100;
+  let runCoins = 0, coinSpawnTimer = 1.1;
+  let lives = 15, correctCount = 0, wrongCount = 0, runAnswered = 0, stage = 1;
+  let spawnTimer = 0.8, roadOffset = 0, sceneryOffset = 0, lastChapter = 0;
+  let profile = loadProfile();
+  let stageUsed = [];
+  const clamp = (n,a,b) => Math.max(a,Math.min(b,n));
+  const pointerCoarseQuery = window.matchMedia('(pointer: coarse)');
+  function isPhoneDevice(){
+    const shortEdge=Math.min(Number(screen.width)||window.innerWidth,Number(screen.height)||window.innerHeight);
+    return pointerCoarseQuery.matches && shortEdge<=700;
+  }
+  function recommendedUiScale(){
+    if(!isPhoneDevice()) return 1;
+    // Treat a phone's usable portrait viewport as a 390 x 780 design surface.
+    // Scale the whole interface together so HUD, road, progress and touch button fit.
+    return clamp(Math.min(window.innerWidth/390, window.innerHeight/780), .68, 1.18);
+  }
+  function updateResponsiveLayout(){
+    const isPhone=isPhoneDevice();
+    const scale=isPhone?recommendedUiScale():1;
+    $('appShell').style.setProperty('--ui-scale',scale.toFixed(3));
+    document.body.classList.toggle('phone-device',isPhone);
+    const landscape=isPhone && window.innerWidth>window.innerHeight;
+    document.body.classList.toggle('phone-landscape',landscape);
+  }
+  function requestPortraitMode(){
+    if(!isPhoneDevice()) return;
+    try{
+      const lock=screen.orientation && screen.orientation.lock;
+      if(typeof lock==='function'){const result=screen.orientation.lock('portrait');if(result&&typeof result.catch==='function')result.catch(()=>{});}
+    }catch(e){/* CSS orientation gate below still enforces portrait on browsers without lock support. */}
+  }
+  updateResponsiveLayout();
+  window.addEventListener('resize',updateResponsiveLayout,{passive:true});
+  window.addEventListener('orientationchange',()=>{updateResponsiveLayout();},{passive:true});
+  if(pointerCoarseQuery.addEventListener) pointerCoarseQuery.addEventListener('change',updateResponsiveLayout);
+  const rand = (a,b) => a + Math.random()*(b-a);
+  const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+  function connectLeaderboard(){
+    if(leaderboardReady)return leaderboardReady;
+    leaderboardReady=(async()=>{
+      if(!window.firebase || !firebase.database || !firebase.auth)throw new Error('Firebase libraries could not load.');
+      const app=firebase.apps.find(a=>a.name==='[DEFAULT]') || firebase.initializeApp(firebaseConfig);
+      leaderboardAuth=app.auth();leaderboardDb=app.database();
+      if(!leaderboardAuth.currentUser){await leaderboardAuth.signInAnonymously();}
+      leaderboardUid=leaderboardAuth.currentUser.uid;
+      const disabled=await leaderboardDb.ref('disabled/'+leaderboardUid).once('value');
+      if(disabled.val()===true){await leaderboardAuth.signOut();throw new Error('This player account has been disabled by the host.');}
+      return {db:leaderboardDb,uid:leaderboardUid};
+    })().catch(err=>{leaderboardReady=null;throw err;});
+    return leaderboardReady;
+  }
+  function waitForRestoredAuthUser(auth){
+    // Wait for Firebase to restore any previously saved Host login; never ask for a password.
+    return new Promise((resolve,reject)=>{
+      let unsubscribe=()=>{};
+      unsubscribe=auth.onAuthStateChanged(user=>{unsubscribe();resolve(user);},error=>{unsubscribe();reject(error);});
+    });
+  }
+  async function restorePermanentHostIdentity(){
+    if(hostReady)return hostReady;
+    hostReady=(async()=>{
+      if(!window.firebase||!firebase.database||!firebase.auth)throw new Error('Firebase libraries could not load.');
+      let app=firebase.apps.find(a=>a.name==='redlineHost');
+      if(!app)app=firebase.initializeApp(firebaseConfig,'redlineHost');
+      hostAuth=app.auth();hostDb=app.database();
+      await hostAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+      let current=await waitForRestoredAuthUser(hostAuth);
+      if(current&&current.uid===HOST_UID){hostUid=HOST_UID;return true;}
+      if(current)await hostAuth.signOut();
+      if(!HOST_FIREBASE_PASSWORD||HOST_FIREBASE_PASSWORD==='CHANGE_THIS_FIREBASE_PASSWORD'){
+        throw new Error('Replace the HOST_FIREBASE_PASSWORD placeholder in index.html with your Firebase sign-in password.');
+      }
+      const credential=await hostAuth.signInWithEmailAndPassword(HOST_EMAIL,HOST_FIREBASE_PASSWORD);
+      if(!credential.user||credential.user.uid!==HOST_UID){
+        await hostAuth.signOut();
+        throw new Error('The Firebase account UID does not match the configured permanent Host ID.');
+      }
+      hostUid=HOST_UID;
+      return true;
+    })().catch(err=>{
+      console.warn('Permanent Host Firebase sign-in failed:',err);
+      hostUid=null;hostAdminReady=false;hostReady=null;hostAuthError=err&&err.message?err.message:'Firebase Host sign-in failed.';
+      return false;
+    });
+    return hostReady;
+  }
+  function setLeaderboardStatus(message){$('leaderboardStatus').textContent=message;}
+  function renderLeaderboard(rows){
+    const list=$('leaderboardList');list.replaceChildren();
+    if(!rows.length){const li=document.createElement('li');li.className='leaderboard-status';li.textContent='No scores have been posted yet. Be the first!';list.append(li);return;}
+    rows.forEach((entry,index)=>{
+      const li=document.createElement('li');li.className='leaderboard-row';
+      const rank=document.createElement('div');rank.className='leaderboard-rank';rank.textContent=`#${index+1}`;
+      const playerBox=document.createElement('div');
+      const name=document.createElement('div');name.className='leaderboard-player';name.textContent=String(entry.name||'Racer').slice(0,20);
+      const meta=document.createElement('div');meta.className='leaderboard-meta';meta.textContent=`✓ ${Number(entry.correct)||0} correct · ✕ ${Number(entry.wrong)||0} wrong · ${Number(entry.answered)||0} answered`;
+      playerBox.append(name,meta);
+      const score=document.createElement('div');score.className='leaderboard-score';score.textContent=`${Math.max(0,Math.floor(Number(entry.best)||0)).toLocaleString()} m`;
+      li.append(rank,playerBox,score);list.append(li);
+    });
+  }
+  async function refreshLeaderboard(){
+    setLeaderboardStatus('Connecting…');$('leaderboardList').replaceChildren();
+    try{
+      const {db}=await connectLeaderboard();
+      const openSnap=await db.ref('meta/leaderboardOpen').once('value');
+      if(openSnap.val()!==true){setLeaderboardStatus('The global leaderboard is currently closed by the host.');return;}
+      const snap=await db.ref('leaderboard').once('value');
+      const rows=[];snap.forEach(child=>{const value=child.val()||{};rows.push({name:value.name,best:value.best,answered:value.answered,correct:value.correct,wrong:value.wrong});});
+      rows.sort((a,b)=>(Number(b.best)||0)-(Number(a.best)||0));
+      renderLeaderboard(rows);setLeaderboardStatus('Global top scores · ranked by best distance.');
+    }catch(err){
+      console.warn('Leaderboard could not load:',err);
+      const message=(err&&err.code==='PERMISSION_DENIED')?'Firebase denied access. The host must open the leaderboard and the database rules must allow signed-in players to read it.':'Could not connect to the global leaderboard. Check your internet connection and Firebase setup.';
+      setLeaderboardStatus(message);
+    }
+  }
+  async function publishLeaderboardScore(){
+    try{
+      const entry={name:String(profile.name||(hostMode?'Host':'Racer')).slice(0,20),best:Math.max(0,Math.floor(profile.best||0),Math.floor(distance||0)),answered:Math.max(0,Math.floor(profile.totalAnswered||0)),correct:Math.max(0,Math.floor(profile.correct||0)),wrong:Math.max(0,Math.floor(profile.wrong||0)),updatedAt:firebase.database.ServerValue.TIMESTAMP};
+      if(hostMode && hostAdminReady && hostDb && hostUid===HOST_UID){
+        await hostDb.ref('leaderboard/'+HOST_UID).set(entry);
+        return;
+      }
+      const {db,uid}=await connectLeaderboard();
+      await db.ref('leaderboard/'+uid).set(entry);
+    }catch(err){console.warn('Score could not be saved to global leaderboard:',err);}
+  }
+  function loadProfile(){
+    try {
+      const p = JSON.parse(localStorage.getItem(BANK_KEY) || '{}');
+      return {name: typeof p.name==='string'?p.name:'',history:Array.isArray(p.history)?p.history.slice(-100):[],totalAnswered:Number.isFinite(p.totalAnswered)?p.totalAnswered:0,correct:Number.isFinite(p.correct)?p.correct:0,wrong:Number.isFinite(p.wrong)?p.wrong:0,best:Number.isFinite(p.best)?p.best:0,coins:Number.isFinite(p.coins)?p.coins:0,chapterCounts:Array.isArray(p.chapterCounts)?p.chapterCounts.slice(0,7):[0,0,0,0,0,0,0]};
+    } catch(e) { return {name:'',history:[],totalAnswered:0,correct:0,wrong:0,best:0,coins:0,chapterCounts:[0,0,0,0,0,0,0]}; }
+  }
+  function saveProfile(){
+    try { localStorage.setItem(BANK_KEY, JSON.stringify({...profile,history:profile.history.slice(-100)})); }
+    catch(e) { console.warn('Could not save local progress:',e); }
+  }
+  function showLoadError(message){
+    $('loadError').style.display = 'block';
+    $('loadError').textContent = message || 'The question bank did not load. Keep index.html and questions.js together in the same folder.';
+    $('startBtn').disabled = true;
+    $('startBtn').style.opacity = '.5';
+  }
+  function updateHud(){
+    $('distanceValue').textContent = Math.floor(distance).toLocaleString();
+    $('stageValue').textContent = String(stage).padStart(2,'0');
+    $('livesValue').textContent = hostMode ? '∞' : (lives>0 ? `♥ ${lives}` : '—');
+    $('questionsValue').textContent = profile.totalAnswered.toLocaleString();
+    $('coinsValue').textContent = hostMode ? '∞' : (profile.coins+runCoins).toLocaleString();
+    const intoCheckpoint = distance - (nextQuestionAt-100);
+    $('progressFill').style.width = `${clamp(intoCheckpoint/100*100,0,100)}%`;
+    $('checkpointText').textContent = `${nextQuestionAt} m`;
+  }
+  function startRun(){
+    requestPortraitMode();
+    if(!bank.length || chapters.length!==7){showLoadError('The question bank did not load correctly. Keep index.html and questions.js together in the same folder.');return;}
+    $('startBtn').disabled=true;
+    try { beginRunSafely(); } catch(err) { console.error('REDLINE start failed:',err); $('startBtn').disabled=false; showLoadError('REDLINE could not start: '+(err&&err.message?err.message:'unknown error')+'. Please refresh the page and try again.'); }
+  }
+  function beginRunSafely(){
+    const entered = $('playerName').value.trim();
+    profile.name = entered || profile.name || 'Racer';
+    $('playerName').value = profile.name;
+    saveProfile();
+    distance=0;nextQuestionAt=100;lives=15;correctCount=0;wrongCount=0;runAnswered=0;stage=1;stageUsed=[];lastChapter=0;
+    player={x:142,y:GROUND-52,w:104,h:52,vy:0,onGround:true,tilt:0};
+    obstacles=[];particles=[];coins=[];runCoins=0;coinSpawnTimer=1.1;spawnTimer=.8;roadOffset=0;sceneryOffset=0;invulnerable=0;
+    $('startScreen').style.display='none';$('gameScreen').style.display='flex';
+    $('questionOverlay').style.display='none';$('pauseOverlay').style.display='none';$('endOverlay').style.display='none';
+    mode='running';previousTime=0;updateHud();$('startBtn').disabled=false;
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+  }
+  function setPaused(){if(mode!=='running')return;mode='paused';$('pauseOverlay').style.display='flex';}
+  function resume(){if(mode!=='paused')return;$('pauseOverlay').style.display='none';mode='running';previousTime=0;raf=requestAnimationFrame(loop);}
+  function jump(){if(mode!=='running'||!player.onGround)return;player.vy=-720;player.onGround=false;player.tilt=-.10;for(let i=0;i<5;i++)particles.push({x:player.x+20,y:GROUND+3,vx:rand(-80,30),vy:rand(-110,-20),life:rand(.2,.48),size:rand(2,5),color:'#d4dbe0'});}
+  function eligibleQuestion(){
+    const blocked = new Set(profile.history.slice(-100));
+    const sameStage = new Set(stageUsed);
+    for(let offset=0;offset<7;offset++){
+      const chapterId=((profile.totalAnswered+offset)%7)+1;
+      let choices=bank.filter(q=>q.chapter===chapterId&&!blocked.has(q.id)&&!sameStage.has(q.id));
+      if(choices.length){return pick(choices);}
+    }
+    // Safe fallback: the 105-question bank should always leave eligible questions after a 100-question cooldown.
+    const fallback=bank.filter(q=>!blocked.has(q.id)&&!sameStage.has(q.id));
+    return fallback.length?pick(fallback):null;
+  }
+  function beginCheckpoint(){
+    mode='question';selectedIndex=-1;activeQuestion=eligibleQuestion();
+    if(!activeQuestion){showLoadError('No unused question is available right now. Your progress is safe; reload and try again.');mode='paused';$('pauseOverlay').style.display='flex';return;}
+    $('questionKicker').textContent=`${nextQuestionAt} METRE CHECKPOINT · CHAPTER ${activeQuestion.chapter} · ${activeQuestion.difficulty}`;
+    const ch=chapters.find(c=>c.id===activeQuestion.chapter);
+    $('questionTitle').textContent=ch?ch.short:'Marketing challenge';
+    $('questionScenario').textContent=activeQuestion.scenario;
+    $('questionPrompt').textContent=activeQuestion.prompt;
+    $('questionOptions').replaceChildren();
+    activeQuestion.options.forEach((option,index)=>{
+      const b=document.createElement('button');b.type='button';b.className='option';b.textContent=option;b.addEventListener('click',()=>selectOption(index));$('questionOptions').append(b);
+    });
+    $('questionFeedback').className='feedback';$('questionFeedback').textContent='';
+    $('questionProgress').textContent='Choose the best answer to unlock the road.';
+    $('submitAnswerBtn').style.display='inline-block';$('submitAnswerBtn').disabled=true;$('continueBtn').style.display='none';
+    $('questionOverlay').style.display='flex';
+  }
+  function selectOption(index){
+    if(mode!=='question')return;selectedIndex=index;
+    [...$('questionOptions').children].forEach((b,i)=>b.classList.toggle('selected',i===index));
+    $('submitAnswerBtn').disabled=false;
+  }
+  function submitAnswer(){
+    if(mode!=='question'||!activeQuestion||selectedIndex<0)return;
+    const correct=selectedIndex===activeQuestion.answer;
+    [...$('questionOptions').children].forEach((b,i)=>{
+      b.disabled=true;
+      if(i===activeQuestion.answer)b.classList.add('correct');
+      if(i===selectedIndex&&!correct)b.classList.add('incorrect');
+    });
+    const checkpointDistance=Math.floor(distance);
+    if(correct){
+      correctCount++;profile.correct++;
+      $('questionFeedback').className='feedback good';
+      $('questionFeedback').textContent='Correct! '+activeQuestion.explanation;
+    }else{
+      wrongCount++;profile.wrong++;
+      distance=Math.max(0,distance-50);
+      $('questionFeedback').className='feedback bad';
+      $('questionFeedback').textContent='Not quite. You lose 50 metres and roll back to '+Math.floor(distance)+' m. '+activeQuestion.explanation;
+    }
+    profile.best=Math.max(Number(profile.best)||0,checkpointDistance);
+    profile.totalAnswered++;runAnswered++;profile.history.push(activeQuestion.id);profile.history=profile.history.slice(-100);
+    stageUsed.push(activeQuestion.id);profile.chapterCounts[activeQuestion.chapter-1]=(profile.chapterCounts[activeQuestion.chapter-1]||0)+1;
+    $('submitAnswerBtn').style.display='none';$('continueBtn').style.display='inline-block';
+    $('questionProgress').textContent=correct
+      ? `Correct answer · ${profile.totalAnswered} answered overall`
+      : `Wrong answer · −50 m penalty · Now at ${Math.floor(distance)} m`;
+    saveProfile();updateHud();mode='feedback';
+    // Publish after every answer so the shared leaderboard shows correct/wrong totals live.
+    void publishLeaderboardScore();
+  }
+  function continueRun(){
+    if(mode!=='feedback')return;
+    $('questionOverlay').style.display='none';
+    const oldStage=stage;nextQuestionAt+=100;stage=Math.floor((nextQuestionAt-1)/700)+1;
+    if(stage!==oldStage){stageUsed=[];toast(`STAGE ${String(stage).padStart(2,'0')} — NEW ROAD AHEAD`);}
+    else if(wrongCount>0 && profile.wrong>0 && $('questionProgress').textContent.includes('penalty')){toast('WRONG ANSWER — BACK 50 METRES');}
+    // Clear anything close to the car so the player never resumes into an unavoidable collision.
+    obstacles=obstacles.filter(o=>o.x>player.x+300);
+    invulnerable=1.1;mode='running';previousTime=0;updateHud();raf=requestAnimationFrame(loop);
+  }
+  let toastText='',toastTime=0;
+  function toast(text){toastText=text;toastTime=2.2;}
+  function spawnObstacle(){
+    const type=pick(['barrier','cones','crate','oil']);
+    const dims=type==='barrier'?{w:78,h:52}:type==='cones'?{w:52,h:39}:type==='crate'?{w:52,h:54}:{w:66,h:27};
+    obstacles.push({x:W+35,w:dims.w,h:dims.h,type,hit:false});
+    spawnTimer=rand(1.05,1.55)*Math.max(.78,1-(stage-1)*.012);
+  }
+  function collide(a,b){return a.x+12<b.x+b.w-8&&a.x+a.w-10>b.x+8&&a.y+9<GROUND+10&&a.y+a.h-5>GROUND-b.h+4;}
+  function loseLife(){
+    // Host players have unlimited lives; regular players use the 15-life run.
+    if(!hostMode) lives--;
+    invulnerable=1.45;
+    for(let i=0;i<14;i++)particles.push({x:player.x+player.w/2,y:GROUND-15,vx:rand(-140,140),vy:rand(-190,-20),life:rand(.25,.65),size:rand(2,6),color:'#ff7858'});
+    updateHud();
+    if(!hostMode && lives<=0){mode='gameover';profile.best=Math.max(profile.best,Math.floor(distance));saveProfile();publishLeaderboardScore();$('endTitle').textContent='Car needs a repair.';$('endMessage').textContent=`${profile.name}, you travelled ${Math.floor(distance)} m and cleared ${runAnswered} questions this run. Your question history is saved on this device.`;$('endOverlay').style.display='flex';}
+  }
+  function update(dt){
+    if(mode!=='running')return;
+    const speed=365+Math.min(stage*7,110);
+    distance+=dt*(9.5+Math.min(stage*.12,2.2));roadOffset=(roadOffset+speed*dt)%120;sceneryOffset=(sceneryOffset+speed*.18*dt)%500;
+    player.vy+=1780*dt;player.y+=player.vy*dt;
+    if(player.y>=GROUND-player.h){player.y=GROUND-player.h;player.vy=0;player.onGround=true;player.tilt=0;}
+    if(invulnerable>0)invulnerable-=dt;
+    spawnTimer-=dt;if(spawnTimer<=0)spawnObstacle();
+    coinSpawnTimer-=dt;if(coinSpawnTimer<=0){coins.push({x:W+25,y:GROUND-rand(45,145),r:11,phase:rand(0,6)});coinSpawnTimer=rand(.75,1.3);}
+    for(const o of obstacles){o.x-=speed*dt;if(!o.hit&&invulnerable<=0&&collide(player,o)){o.hit=true;loseLife();if(mode!=='running')return;}}
+    obstacles=obstacles.filter(o=>o.x+o.w>-40&&!o.hit);
+    for(const c of coins){c.x-=speed*dt;c.phase+=dt*5;if(!c.hit&&player.x+player.w>c.x-c.r&&player.x<c.x+c.r&&player.y+player.h>c.y-c.r&&player.y<c.y+c.r){c.hit=true;if(!hostMode){runCoins++;profile.coins=(profile.coins||0)+1;saveProfile();}}}
+    coins=coins.filter(c=>c.x>-30&&!c.hit);
+    for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=360*dt;p.life-=dt;}
+    particles=particles.filter(p=>p.life>0);
+    if(toastTime>0)toastTime-=dt;
+    if(distance>=nextQuestionAt){distance=nextQuestionAt;updateHud();beginCheckpoint();return;}
+    updateHud();
+  }
+  function roundedRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);}
+  function drawBackground(){
+    const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#83d5ed');sky.addColorStop(.65,'#d6f0ec');sky.addColorStop(1,'#f2c995');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+    // soft clouds
+    ctx.fillStyle='#ffffff88';for(let i=0;i<5;i++){let x=((i*235-sceneryOffset*.45)%1100+1100)%1100-60,y=52+(i%3)*34;ctx.beginPath();ctx.arc(x,y,18,0,Math.PI*2);ctx.arc(x+22,y-8,24,0,Math.PI*2);ctx.arc(x+48,y,17,0,Math.PI*2);ctx.fill();}
+    // distant hills
+    ctx.fillStyle='#83b8a9';ctx.beginPath();ctx.moveTo(0,280);for(let x=0;x<=W;x+=80)ctx.lineTo(x,245+Math.sin((x+sceneryOffset*.28)/95)*22);ctx.lineTo(W,GROUND);ctx.lineTo(0,GROUND);ctx.fill();
+    // buildings with parallax
+    for(let i=0;i<11;i++){const base=i*115-sceneryOffset;const x=((base%1265)+1265)%1265-150;const h=64+(i*37%100);ctx.fillStyle=i%2?'#7195a0':'#5f8391';ctx.fillRect(x,GROUND-70-h,75,h+70);ctx.fillStyle='#d9e8d888';for(let wy=GROUND-60-h;wy<GROUND-26;wy+=23)for(let wx=x+12;wx<x+66;wx+=22)ctx.fillRect(wx,wy,9,11);}
+    // road
+    ctx.fillStyle='#303943';ctx.fillRect(0,GROUND,W,H-GROUND);ctx.fillStyle='#59636c';ctx.fillRect(0,GROUND,W,7);ctx.fillStyle='#e5e8e5';ctx.fillRect(0,GROUND+8,W,3);
+    ctx.fillStyle='#f7d57b';for(let x=-roadOffset;x<W;x+=120)ctx.fillRect(x,GROUND+59,65,5);
+    ctx.fillStyle='#242a31';ctx.fillRect(0,H-17,W,17);
+  }
+  function drawObstacle(o){
+    ctx.save();
+    if(o.type==='barrier'){
+      ctx.fillStyle='#373e46';roundedRect(ctx,o.x+8,GROUND-o.h+8,o.w-16,o.h,6);ctx.fill();
+      ctx.fillStyle='#f2f1e8';ctx.save();ctx.translate(o.x+8,GROUND-o.h+8);ctx.beginPath();ctx.rect(0,0,o.w-16,o.h-8);ctx.clip();ctx.strokeStyle='#f34d43';ctx.lineWidth=13;for(let k=-35;k<o.w+45;k+=30){ctx.beginPath();ctx.moveTo(k,0);ctx.lineTo(k+38,o.h);ctx.stroke();}ctx.restore();
+      ctx.fillStyle='#ffbb54';ctx.fillRect(o.x,GROUND-o.h+3,o.w,7);
+    } else if(o.type==='cones'){
+      for(let i=0;i<2;i++){const x=o.x+i*27;ctx.fillStyle='#f36a36';ctx.beginPath();ctx.moveTo(x+12,GROUND-o.h);ctx.lineTo(x+23,GROUND);ctx.lineTo(x,GROUND);ctx.closePath();ctx.fill();ctx.fillStyle='#fff0d9';ctx.fillRect(x+6,GROUND-15,12,5);ctx.fillStyle='#353d44';ctx.fillRect(x-2,GROUND-2,28,5);}
+    } else if(o.type==='crate'){
+      ctx.fillStyle='#a96a3a';roundedRect(ctx,o.x,GROUND-o.h,o.w,o.h,5);ctx.fill();ctx.strokeStyle='#e0a36a';ctx.lineWidth=5;ctx.strokeRect(o.x+5,GROUND-o.h+5,o.w-10,o.h-10);ctx.beginPath();ctx.moveTo(o.x+6,GROUND-o.h+6);ctx.lineTo(o.x+o.w-6,GROUND-6);ctx.moveTo(o.x+o.w-6,GROUND-o.h+6);ctx.lineTo(o.x+6,GROUND-6);ctx.stroke();
+    } else {
+      ctx.fillStyle='#171d22';ctx.beginPath();ctx.ellipse(o.x+o.w/2,GROUND-5,o.w/2,10,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#64727b';ctx.beginPath();ctx.ellipse(o.x+o.w/2,GROUND-8,o.w/2-8,5,0,0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
+  }
+  function drawCar(){
+    if(invulnerable>0&&Math.floor(frame/5)%2===0)return;
+    const x=player.x,y=player.y;ctx.save();ctx.translate(x+player.w/2,y+player.h/2);ctx.rotate(player.tilt);ctx.translate(-player.w/2,-player.h/2);
+    // shadow
+    ctx.fillStyle='#111a2070';ctx.beginPath();ctx.ellipse(player.w/2,GROUND+11,player.w*.58,7,0,0,Math.PI*2);ctx.fill();
+    // body lower
+    ctx.fillStyle='#d9343c';ctx.beginPath();ctx.moveTo(5,35);ctx.lineTo(14,17);ctx.quadraticCurveTo(17,11,28,9);ctx.lineTo(70,4);ctx.quadraticCurveTo(79,4,85,13);ctx.lineTo(100,27);ctx.lineTo(103,39);ctx.quadraticCurveTo(103,47,94,48);ctx.lineTo(9,48);ctx.quadraticCurveTo(1,47,5,35);ctx.fill();
+    ctx.fillStyle='#ff8062';ctx.beginPath();ctx.moveTo(26,12);ctx.lineTo(40,0);ctx.lineTo(68,0);ctx.quadraticCurveTo(76,0,82,10);ctx.lineTo(87,17);ctx.lineTo(20,17);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#a7e6f2';ctx.beginPath();ctx.moveTo(42,3);ctx.lineTo(66,3);ctx.quadraticCurveTo(72,3,77,13);ctx.lineTo(42,13);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#263947';ctx.fillRect(12,31,17,5);ctx.fillStyle='#ffe7a6';ctx.fillRect(92,28,8,6);ctx.fillStyle='#8e1528';ctx.fillRect(31,39,48,5);
+    // wheels
+    for(const wx of [25,81]){ctx.fillStyle='#11161b';ctx.beginPath();ctx.arc(wx,47,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#9baab4';ctx.beginPath();ctx.arc(wx,47,6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ecf1f3';ctx.beginPath();ctx.arc(wx,47,2,0,Math.PI*2);ctx.fill();}
+    ctx.restore();
+  }
+  function draw(){
+    frame++;drawBackground();
+    obstacles.forEach(drawObstacle);
+    coins.forEach(c=>{ctx.save();ctx.translate(c.x,c.y);ctx.scale(.72+Math.abs(Math.sin(c.phase))*.28,1);ctx.fillStyle='#ffd34f';ctx.strokeStyle='#9d671d';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,c.r,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#fff1a6';ctx.fillRect(-2,-6,4,12);ctx.restore();});
+    particles.forEach(p=>{ctx.globalAlpha=clamp(p.life*2,0,1);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;});
+    drawCar();
+    // distance marker in scene
+    ctx.fillStyle='#14212b';ctx.globalAlpha=.72;roundedRect(ctx,20,18,190,40,10);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.font='900 15px system-ui';ctx.fillText(`${Math.floor(distance).toLocaleString()} m`,34,44);
+    if(toastTime>0){ctx.globalAlpha=Math.min(1,toastTime*2);ctx.fillStyle='#17212bd9';roundedRect(ctx,250,25,460,46,12);ctx.fill();ctx.fillStyle='#fff';ctx.font='900 17px system-ui';ctx.textAlign='center';ctx.fillText(toastText,W/2,54);ctx.textAlign='left';ctx.globalAlpha=1;}
+  }
+  function loop(t){
+    if(mode!=='running')return;
+    if(!previousTime)previousTime=t;
+    const dt=Math.min((t-previousTime)/1000,.04);previousTime=t;
+    update(dt);draw();
+    if(mode==='running')raf=requestAnimationFrame(loop);
+  }
+  function restartRun(){
+    $('endOverlay').style.display='none';
+    beginRunSafely();
+  }
+  function quitRun(){
+    // Available to Host and regular players from the HUD, pause screen, question screen, or game-over screen.
+    cancelAnimationFrame(raf);
+    profile.best=Math.max(Number(profile.best)||0,Math.floor(distance)||0);
+    saveProfile();
+    if(distance>0 || runAnswered>0) publishLeaderboardScore();
+    ['questionOverlay','pauseOverlay','endOverlay'].forEach(id=>$(id).style.display='none');
+    $('gameScreen').style.display='none';
+    $('startScreen').style.display='grid';
+    $('startBtn').disabled=false;
+    mode='menu';
+    previousTime=0;
+    $('playerName').value=profile.name||'';
+  }
+  $('startBtn').addEventListener('click',startRun);
+  $('leaderboardBtn').addEventListener('click',()=>{$('leaderboardOverlay').style.display='flex';refreshLeaderboard();});
+  $('leaderboardRefresh').addEventListener('click',refreshLeaderboard);
+  $('leaderboardReset').addEventListener('click',async()=>{
+    if(!hostMode||!hostAdminReady||!hostDb||hostUid!==HOST_UID){
+      setLeaderboardStatus('Host play is active, but Reset Leaderboard is unavailable. '+(hostAuthError||'Check the Firebase password placeholder in index.html.'));
+      return;
+    }
+    if(!window.confirm('Reset the GLOBAL leaderboard for everyone? This cannot be undone.'))return;
+    $('leaderboardReset').disabled=true;setLeaderboardStatus('Resetting global leaderboard…');
+    try{
+      await hostDb.ref('leaderboard').remove();
+      setLeaderboardStatus('Global leaderboard reset successfully.');
+      $('leaderboardList').replaceChildren();
+      renderLeaderboard([]);
+    }catch(error){setLeaderboardStatus('Leaderboard was NOT reset: '+(error.message||'Firebase rejected the request.'));}
+    finally{$('leaderboardReset').disabled=false;}
+  });
+  $('leaderboardClose').addEventListener('click',()=>{$('leaderboardOverlay').style.display='none';});
+  $('hostAccessBtn').addEventListener('click',()=>{
+    $('hostPassword').value='';
+    $('hostStatus').textContent='Enter the in-game Host password. No Firebase account password is used.';
+    $('hostOverlay').style.display='flex';
+    $('hostPassword').focus();
+  });
+  $('hostCancel').addEventListener('click',()=>{$('hostOverlay').style.display='none';});
+  $('hostLogin').addEventListener('click',async()=>{
+    if($('hostPassword').value!==HOST_PASSWORD){$('hostStatus').textContent='Incorrect Host password.';return;}
+    $('hostLogin').disabled=true;
+    $('hostStatus').textContent='Unlocking Host access…';
+    hostMode=true;
+    hostAdminReady=await restorePermanentHostIdentity();
+    $('hostOverlay').style.display='none';
+    $('hostAccessBtn').textContent='✓ HOST ACTIVE';
+    $('hostAccessBtn').classList.add('host-active');
+    $('hostStatus').textContent=hostAdminReady
+      ?'Host mode unlocked. You can play with unlimited coins and reset the global leaderboard.'
+      :'Host play unlocked with unlimited coins. Reset Leaderboard needs the Firebase password placeholder configured in index.html.';
+    $('leaderboardReset').hidden=false;
+    updateHud();requestPortraitMode();
+    $('hostLogin').disabled=false;
+  });
+  $('hostPassword').addEventListener('keydown',e=>{if(e.key==='Enter')$('hostLogin').click();});
+  $('jumpBtn').addEventListener('pointerdown',e=>{e.preventDefault();jump();});
+  $('jumpBtn').addEventListener('contextmenu',e=>e.preventDefault());
+  $('pauseBtn').addEventListener('click',setPaused);$('resumeBtn').addEventListener('click',resume);
+  $('submitAnswerBtn').addEventListener('click',submitAnswer);$('continueBtn').addEventListener('click',continueRun);$('restartBtn').addEventListener('click',restartRun);$('quitBtn').addEventListener('click',quitRun);$('gameQuitBtn').addEventListener('click',quitRun);$('questionQuitBtn').addEventListener('click',quitRun);$('pauseQuitBtn').addEventListener('click',quitRun);
+  window.addEventListener('keydown',e=>{
+    if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(mode==='running')jump();}
+    if(e.code==='Escape'&&mode==='running')setPaused();else if(e.code==='Escape'&&mode==='paused')resume();
+  },{passive:false});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='running')setPaused();});
+  function buildQr(){
+    const target=$('qrCode');if(!target)return;
+    if(window.QRCode){target.replaceChildren();new QRCode(target,{text:GAME_URL,width:82,height:82,colorDark:'#101318',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}
+    else {}
+  }
+  if(document.readyState==='complete')buildQr();else window.addEventListener('load',buildQr,{once:true});
+  $('jumpBtn').addEventListener('pointerdown',e=>{e.preventDefault();jump();});
+  $('jumpBtn').addEventListener('contextmenu',e=>e.preventDefault());
+  $('pauseBtn').addEventListener('click',setPaused);$('resumeBtn').addEventListener('click',resume);
+  $('submitAnswerBtn').addEventListener('click',submitAnswer);$('continueBtn').addEventListener('click',continueRun);$('restartBtn').addEventListener('click',restartRun);$('quitBtn').addEventListener('click',quitRun);
+  window.addEventListener('keydown',e=>{
+    if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(mode==='running')jump();}
+    if(e.code==='Escape'&&mode==='running')setPaused();else if(e.code==='Escape'&&mode==='paused')resume();
+  },{passive:false});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='running')setPaused();});
+  // Initialise the screen only after the question-bank script has loaded.
+  if(bank.length!==105||chapters.length!==7){showLoadError('The question bank did not load correctly. Keep index.html and questions.js together in the same GitHub folder.');}
+  else {
+    $('playerName').value=profile.name||'';
+    $('loadError').style.display='none';
+  }
+  // Small debug surface also makes it easy to verify the start/checkpoint flow in a browser test.
+  window.redlineGame={get mode(){return mode;},get distance(){return distance;},get questionCount(){return profile.totalAnswered;},get correctCount(){return profile.correct;},get wrongCount(){return profile.wrong;},get activeQuestion(){return activeQuestion;},get uiScale(){return getComputedStyle($('appShell')).getPropertyValue('--ui-scale').trim();},testCheckpoint(){if(mode==='running'){distance=nextQuestionAt;updateHud();beginCheckpoint();draw();}},selectAndSubmit(index){if(mode==='question'){selectOption(index);submitAnswer();return {mode,distance,correct:profile.correct,wrong:profile.wrong};}return null;}};
+})();
+</script>
+</body>
+</html>
